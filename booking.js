@@ -77,7 +77,7 @@
   if(!data)return say('تم إرسال الطلب لكن لم يصل رقم داخلي للمتابعة. افتح صفحة طلباتك من حسابك.',true);
   form.reset();preview.hidden=true;catalog.dispatchEvent(new Event('change'));
   say('تم استلام طلبك بنجاح! هتتحول لطلباتك على الحساب.');
-  window.location.assign('tracking.html?id='+encodeURIComponent(data));
+  window.location.assign('tracking.html?v=20261223-account&id='+encodeURIComponent(data));
  });
  loadCatalog();checkAccount();
 })();
