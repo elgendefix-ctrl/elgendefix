@@ -859,3 +859,22 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 @media(max-width:760px){.site-notifications{margin-inline:2px}.notification-bell{width:35px;height:35px}.notification-menu{left:auto;right:0}}
 /* Delivered booking is permanently locked in the admin list. */
 .admin-lock-status{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid rgba(255,212,0,.35);border-radius:10px;color:#ffd400;background:rgba(255,212,0,.08);font-size:.85rem;font-weight:700;white-space:nowrap}
+
+
+/* Cyber service handoff dialog */
+.cyber-service-button{background:transparent;color:#c7f36b;border:1px solid #71834f;white-space:nowrap}
+.cyber-service-button:hover{background:#c7f36b;color:#101827}
+.cyber-dialog{width:min(460px,calc(100% - 28px));max-width:none;padding:0;border:1px solid #71834f;border-radius:14px;background:#101827;color:#fff;box-shadow:0 25px 80px #000b}
+.cyber-dialog::backdrop{background:#03070dcc;backdrop-filter:blur(5px)}
+.cyber-dialog-card{position:relative;padding:30px;display:grid;gap:10px}
+.cyber-dialog-card .eyebrow{color:#c7f36b}
+.cyber-dialog-card h2{font-size:28px;margin:4px 0;color:#fff}
+.cyber-dialog-card h2 em{color:#c7f36b;font-style:normal}
+.cyber-dialog-card p{font-size:12px;line-height:1.9;color:#b4c0cb;margin:0 0 10px}
+.cyber-dialog-card label{font-size:11px;color:#e4e9ed;margin:4px 0 0}
+.cyber-dialog-card input{margin-top:6px;background:#172333;border:1px solid #3c4b59;color:#fff;border-radius:7px}
+.cyber-dialog-card input:focus{border-color:#c7f36b;outline:2px solid #c7f36b22}
+.cyber-dialog-close{position:absolute;top:12px;left:14px;width:32px;height:32px;border:1px solid #485563;border-radius:7px;background:#1b2937;color:#fff;font-size:22px;cursor:pointer}
+.cyber-submit{width:100%;margin-top:8px;border-radius:7px}
+.cyber-dialog-card>small{font-size:9px;color:#8997a4;text-align:center}
+@media(max-width:600px){.hero-actions{flex-wrap:wrap;gap:12px}.cyber-service-button{padding:13px 15px}.cyber-dialog-card{padding:25px 20px}}
