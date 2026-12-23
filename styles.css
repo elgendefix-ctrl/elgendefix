@@ -10,3 +10,69 @@ body{background:#090d18;color:#f3f6fa}
 .section{background:#090d18}.service-card{background:#111b2a;border-color:#29384c;color:#f3f6fa}.service-card.featured{background:#172438;border-color:#627b48}.service-card p{color:#a5b2c2}.section-heading>p{color:#9ba9bd}
 .work-section,.reviews-section{background:#0d1421}.work-card,.review-card,.review-form,.booking-form{background:#111b2a;border:1px solid #29384c;color:#f3f6fa}.work-card img{width:100%;height:210px;object-fit:cover}.work-card>div{padding:16px}.work-card p,.review-card p{color:#aab7c8;font-size:12px}.booking-form input,.booking-form textarea,.booking-form select,.review-form input,.review-form textarea{background:#0a111e;border:1px solid #34465e;color:#fff;border-radius:8px;padding:11px;width:100%;margin-top:6px}.booking-form label,.review-form label{display:block;color:#c6d0dc;font-size:12px;margin-bottom:14px}.booking-form{padding:28px}.booking-tip{background:#b9f36a0c;color:#b8c5d4;border-right:2px solid #b9f36a;padding:14px}.reviews-layout{align-items:start}.review-form{padding:24px}.dark-button{background:#b9f36a;color:#101827}.final-cta{background:#172438;color:white}.final-cta h2{color:white}.cancel-section{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:#111b2a}.cancel-section>div p{color:#9ba9bd}.cancel-section .booking-form{padding:22px}.form-message{color:#b9f36a;overflow-wrap:anywhere}.form-message.error{color:#ff8b8b}
 @media(max-width:760px){.cancel-section{grid-template-columns:1fr}.topbar nav.open{display:flex;position:absolute;top:84px;right:0;left:0;background:#111b2a;padding:20px;flex-direction:column}}
+
+
+/* ELGENDE FIX — black, yellow & white palette */
+:root{
+ --ink:#050505;
+ --paper:#080808;
+ --muted:#b8b8b8;
+ --line:#303030;
+ --lime:#ffd400;
+ color-scheme:dark;
+}
+html,body,.section,.admin-body{background:#080808;color:#fff}
+.topbar,footer,.hero,.reviews-section{background:#050505;color:#fff}
+.topbar{border-bottom:1px solid #ffd40055}
+.brand-mark{border-color:#ffd400;color:#ffd400}
+.brand b,h1 em,h2 em,.section-heading h2 em,.booking-intro h2 em{color:#ffd400}
+nav,.text-link,.hero-copy>p,.trust-row,.stats span,.stats-note,.section-heading>p,
+.booking-intro>p,.booking-tip,.admin-heading p,.admin-toolbar p{color:#c5c5c5}
+.eyebrow i,.mouse-line{background:#ffd400;box-shadow:0 0 13px #ffd400}
+.eyebrow{color:#bdbdbd}
+.primary{background:#ffd400;color:#050505}
+.primary:hover,.submit-button:hover{filter:brightness(1.08)}
+.glow{background:#ffd40016}
+.tech-card b,.floating-tag b,.hero-stamp,.hero-stamp small{color:#ffd400}
+.stats,.work-section{background:#101010}
+.stats>div:not(.stats-note){border-color:#333}
+.stats b{color:#ffd400}
+.service-card,.work-card,.booking-form,.review-form,.admin-login,.admin-panel{
+ background:#141414;color:#fff;border:1px solid #333
+}
+.service-card.featured{background:#202020;border-color:#ffd400}
+.service-icon,.service-card>a b,.booking-tip b{color:#ffd400}
+.service-card p,.work-card p,.review-card p,.admin-item p{color:#c0c0c0}
+.work-card img{background:#222}
+.empty-state{border-color:#555;color:#bbb}
+.booking-form,.review-form{box-shadow:0 15px 45px #0008}
+input,select,textarea,.booking-form input,.booking-form textarea,.booking-form select,
+.review-form input,.review-form textarea{
+ background:#090909;border:1px solid #444;color:#fff
+}
+input:focus,select:focus,textarea:focus{border-color:#ffd400}
+input::placeholder,textarea::placeholder{color:#888}
+.booking-tip{background:#ffd4000d;border-right:2px solid #ffd400}
+.required,.stars label:has(input:checked) span,.stars label:has(input:checked)~label span{color:#ffd400}
+.stars span{color:#666}
+.review-card{background:#1a1a1a;border-color:#333}
+.review-card .rating{color:#ffd400}
+.dark-button{background:#ffd400;color:#050505}
+.final-cta{background:#ffd400;color:#050505}
+.final-cta .eyebrow,.final-cta h2{color:#050505}
+.final-cta .primary{background:#050505;color:#ffd400}
+footer>a:not(.brand){color:#ffd400}
+.admin-heading h1{color:#fff}
+.admin-heading h1 em{color:#ffd400}
+.admin-login h2,.admin-panel h2{color:#fff}
+.admin-tabs button{background:#171717;color:#fff;border-color:#444}
+.admin-tabs button.active{background:#ffd400;color:#050505;border-color:#ffd400}
+.admin-item{border-color:#333}
+.admin-item small{color:#aaa}
+.mini-action{background:#ffd400;color:#050505}
+.mini-danger{background:#3a1717;color:#ff9999}
+.form-message{color:#ffd400}
+.form-message.error{color:#ff8b8b}
+.nav-cta{border-color:#666;color:#fff}
+.nav-cta span{color:#ffd400}
+@media(max-width:760px){.topbar nav.open{background:#111;color:#fff}}
