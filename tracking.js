@@ -40,7 +40,7 @@
  async function loadTracking(id,rerender=true){
   if(!currentUser||!id)return false;
   say('جاري تحميل تفاصيل الطلب...');
-  const columns='id,customer_name,phone,device_type,issue,preferred_date,status,created_at,service_product_title,service_price,inbound_carrier,inbound_tracking_number,inbound_waybill_path,return_carrier,return_tracking_number,return_waybill_path';
+  const columns='id,customer_name,phone,device_type,issue,preferred_date,status,created_at,service_product_title,service_price,inbound_carrier,inbound_tracking_number,inbound_waybill_path,return_carrier,return_tracking_number,return_waybill_path,completion_payment_proof_path';
   const {data:booking,error}=await db.from('bookings').select(columns).eq('id',id).eq('user_id',currentUser.id).maybeSingle();
   if(error||!booking){result.hidden=true;say('الطلب ده مش موجود ضمن طلبات حسابك.',true);return false}
   const {data:events,error:eventError}=await db.from('booking_tracking_events').select('id,status,title,description,actor,created_at').eq('booking_id',id).order('created_at',{ascending:true});
