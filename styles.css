@@ -560,3 +560,5 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 .tracking-order-option>b{font-size:9px;color:#ffd400;white-space:nowrap}
 .admin-account-ref{display:inline-block!important;margin:5px 0!important;color:#ffd400!important;font-size:10px!important}
 @media(max-width:560px){.account-card{padding:18px;margin:20px auto 48px}.account-google{align-items:stretch;flex-direction:column}.tracking-order-option{align-items:flex-start;flex-direction:column}}
+
+[hidden]{display:none!important}
