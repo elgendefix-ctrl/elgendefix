@@ -1,1 +1,54 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><title>ELGENDE FIX</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E</span><span>ELGENDE <b>FIX</b><small>TECH REPAIR STUDIO</small></span></a><nav><a href="index.html">الرئيسية</a><a href="index.html#services">خدماتنا</a><a href="booking.html">حجز صيانة</a><a href="inquiry.html">الاستفسارات</a><a href="tracking.html" aria-current="page">متابعة الطلب</a><a href="admin.html">لوحة الأدمن</a></nav><a class="nav-cta" href="booking.html">احجز صيانة</a><button class="menu-toggle" data-motion-menu type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button></header><main class="section page-wrap"><div class="eyebrow">TRACK YOUR REPAIR</div><h1>تابع <em>طلب الصيانة.</em></h1><p class="page-lead">أدخل رقم الحجز ورمز المتابعة اللي ظهروا لك بعد إرسال طلب الصيانة.</p><form id="trackingForm" class="booking-form page-form"><label>رقم الحجز *<input name="booking_id" required placeholder="UUID"></label><label>رمز المتابعة *<input name="cancel_token" required minlength="32" maxlength="128" placeholder="الرمز السري الخاص بالحجز"></label><button class="button primary">عرض حالة الطلب</button><p id="trackingMessage" class="form-message" role="status"></p><div id="trackingResult" class="tracking-result" hidden></div></form></main><footer><a class="brand" href="index.html"><span class="brand-mark">E</span><span>ELGENDE <b>FIX</b><small>TECH REPAIR STUDIO</small></span></a><a href="booking.html">حجز موعد</a><a href="inquiry.html">استفسار</a><a href="tracking.html">متابعة طلب</a><small>© ELGENDE FIX</small></footer><script src="config.js"></script><script src="tracking.js"></script><script src="motion.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505"><title>تتبع طلبك | ELGENDE FIX</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark">E</span><span>ELGENDE <b>FIX</b><small>TECH REPAIR STUDIO</small></span></a>
+<nav><a href="index.html">الرئيسية</a><a href="index.html#services">خدماتنا</a><a href="booking.html">حجز صيانة</a><a href="inquiry.html">الاستفسارات</a><a href="tracking.html" aria-current="page">تتبع الطلب</a><a href="admin.html">لوحة الأدمن</a></nav>
+<a class="nav-cta" href="booking.html">احجز صيانة</a><button class="menu-toggle" data-motion-menu type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+</header>
+<main class="section page-wrap tracking-page">
+<div class="eyebrow">LIVE REPAIR TRACKING</div>
+<h1>رحلة جهازك <em>خطوة بخطوة.</em></h1>
+<p class="page-lead">من لحظة استلام طلبك لحد ما جهازك يرجعلك — تابع كل تحديث في مكان واحد، زي تتبع شحنات شركات التوصيل.</p>
+<section class="tracking-lookup" id="trackingLookup">
+ <div class="tracking-lookup-copy"><span class="tracking-search-icon">⌕</span><div><strong>افتح تفاصيل شحنتك</strong><small>استخدم رقم الحجز ورمز المتابعة اللي ظهروا بعد إرسال الطلب.</small></div></div>
+ <form id="trackingForm" class="tracking-lookup-form">
+  <label>رقم الحجز<input name="booking_id" required placeholder="رقم الحجز"></label>
+  <label>رمز المتابعة<input name="cancel_token" type="password" required minlength="32" maxlength="128" placeholder="رمز المتابعة السري"></label>
+  <button class="button primary" type="submit">تتبع الطلب <span>←</span></button>
+ </form>
+ <p id="trackingMessage" class="form-message" role="status"></p>
+</section>
+<section id="trackingResult" class="tracking-dashboard" hidden>
+ <div class="tracking-topline"><div><span class="tracking-kicker">ELGENDE FIX · TRACKING</span><h2>تحديثات طلبك</h2></div><span id="trackingStatusBadge" class="tracking-status-badge">قيد المراجعة</span></div>
+ <div class="tracking-order-meta" id="trackingOrderMeta"></div>
+ <div class="tracking-progress-wrap"><div class="tracking-progress-labels"><strong>تقدم طلب الصيانة</strong><span id="trackingProgressText">0%</span></div><div class="tracking-progress-track"><span id="trackingProgressBar"></span></div></div>
+ <div class="tracking-stage-list" id="trackingStages"></div>
+ <section class="tracking-shipment-info" id="returnShipmentInfo" hidden></section>
+ <section class="waybill-panel" id="waybillPanel" hidden>
+  <div class="waybill-heading"><span class="waybill-icon">▧</span><div><h3>ارفع بوليصة الشحن</h3><p>بعد ما تسلّم الجهاز لشركة الشحن، اكتب بيانات الشحنة وارفع صورة البوليصة عشان نقدر نتابع وصول الجهاز.</p></div></div>
+  <form id="waybillForm" class="waybill-form">
+   <label>شركة الشحن<input name="carrier" required minlength="2" maxlength="80" placeholder="مثلاً: Bosta أو Aramex"></label>
+   <label>رقم البوليصة / التتبع<input name="tracking_number" required minlength="2" maxlength="100" placeholder="اكتب رقم الشحنة"></label>
+   <label class="waybill-file">صورة بوليصة الشحن<input name="waybill" id="waybillFile" type="file" required accept="image/jpeg,image/png,image/webp"><small>صورة واضحة JPG أو PNG أو WEBP — بحد أقصى 5 ميجابايت.</small></label>
+   <div id="waybillPreview" class="waybill-preview" hidden></div>
+   <button class="button primary" type="submit">إرسال البوليصة وتحديث التتبع</button>
+   <p id="waybillMessage" class="form-message" role="status"></p>
+  </form>
+ </section>
+ <section class="tracking-history">
+  <div class="tracking-history-heading"><h3>سجل حركة الطلب</h3><span>كل التحديثات بالتاريخ والوقت</span></div>
+  <div id="trackingEvents" class="tracking-events"></div>
+ </section>
+ <div class="tracking-dashboard-footer"><span>محتاج مساعدة؟</span><a href="inquiry.html">تواصل مع ELGENDE FIX</a><button type="button" id="trackAnother">تتبع طلب آخر</button></div>
+</section>
+</main>
+<footer><a class="brand" href="index.html"><span class="brand-mark">E</span><span>ELGENDE <b>FIX</b><small>TECH REPAIR STUDIO</small></span></a><a href="booking.html">حجز موعد</a><a href="inquiry.html">استفسار</a><a href="tracking.html">تتبع طلب</a><small>© ELGENDE FIX</small></footer>
+<script src="config.js"></script><script src="tracking.js"></script><script src="motion.js"></script>
+</body></html>
