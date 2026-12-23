@@ -18,7 +18,7 @@
   ['completed','تم التسليم','تم تسليم الجهاز بنجاح.']
  ];
  const labels=Object.fromEntries(stages.map(x=>[x[0],x[1]]));labels.cancelled='تم إلغاء الطلب';
- let active={id:null,token:null};let tokenVisible=false;let refreshing=false;
+ let active={id:null,token:null,code:null};let tokenVisible=false;let refreshing=false;
  function say(text,error=false){message.textContent=text;message.classList.toggle('error',error)}
  function render(data){
   const b=data.booking,events=Array.isArray(data.events)?data.events:[];
@@ -27,7 +27,7 @@
   $('#trackingStatusBadge').textContent=labels[b.status]||'تم تحديث الطلب';
   $('#trackingStatusBadge').className='tracking-status-badge'+(cancelled?' is-cancelled':'');
   const meta=[
-   ['رقم الطلب',b.booking_id],
+   ['رقم الطلب',b.tracking_code||active.code||b.booking_id],
    ['نوع الجهاز',b.device_type],
    ['تاريخ الطلب',dateTime(b.created_at)],
    ['موعد مفضل',b.preferred_date||'غير محدد']
@@ -35,7 +35,7 @@
   if(b.service_title)meta.push(['الخدمة',b.service_title]);
   if(b.service_price!==null&&b.service_price!==undefined)meta.push(['السعر',money(b.service_price)+' جنيه']);
   $('#trackingOrderMeta').innerHTML=meta.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('');
-  $('#trackingAccessId').textContent=b.booking_id;
+  $('#trackingAccessId').textContent=b.tracking_code||active.code||b.booking_id;
   $('#trackingAccessToken').textContent=tokenVisible?active.token:'••••••••••••';
   $('#trackingLastUpdated').textContent='آخر تحديث: '+dateTime(new Date().toISOString());
   const percent=cancelled?0:Math.round((Math.max(0,index)+1)/stages.length*100);
@@ -59,16 +59,21 @@
   $('#trackingEvents').innerHTML=events.length?events.slice().reverse().map(ev=>'<article class="tracking-event"><span class="tracking-event-pin"></span><div class="tracking-event-body"><div class="tracking-event-head"><strong>'+esc(ev.title||labels[ev.status]||'تحديث الطلب')+'</strong><small>'+dateTime(ev.created_at)+'</small></div><p>'+esc(ev.description||'')+'</p><span class="tracking-event-actor">'+esc(ev.actor||'ELGENDE FIX')+'</span></div></article>').join(''):'<p class="catalog-state">لا توجد تحديثات إضافية بعد.</p>';
   lookup.hidden=true;result.hidden=false;
  }
- async function loadTracking(id,token){
+ async function loadTracking(identifier,token){
   if(!db){say('الاتصال بقاعدة البيانات غير جاهز.',true);return false}
   const button=form.querySelector('button[type="submit"]');if(button)button.disabled=true;
   say('جاري تحميل مراحل طلبك...');
-  const {data,error}=await db.rpc('get_public_booking_tracking',{p_booking_id:id,p_cancel_token:token});
+  const shortCode=/^EF-[A-F0-9]{12}$/i.test(identifier.trim());
+  const rpc=shortCode?'get_public_booking_tracking_by_code':'get_public_booking_tracking';
+  const args=shortCode
+   ?{p_tracking_code:identifier.trim().toUpperCase(),p_access_code:token}
+   :{p_booking_id:identifier.trim(),p_cancel_token:token};
+  const {data,error}=await db.rpc(rpc,args);
   if(button)button.disabled=false;
-  if(error||!data||!data.booking){result.hidden=true;lookup.hidden=false;say('لم نعثر على طلب بهذه البيانات. راجع رقم الحجز ورمز المتابعة.',true);return false}
-  active={id,token};
+  if(error||!data||!data.booking){result.hidden=true;lookup.hidden=false;say('لم نعثر على طلب بهذه البيانات. راجع رقم الطلب ورمز المتابعة.',true);return false}
+  active={id:data.booking.booking_id,token,code:data.booking.tracking_code||(shortCode?identifier.trim().toUpperCase():null)};
   const idInput=form.querySelector('[name="booking_id"]'),tokenInput=form.querySelector('[name="cancel_token"]');
-  if(idInput)idInput.value=id;if(tokenInput)tokenInput.value=token;
+  if(idInput)idInput.value=active.code||identifier;if(tokenInput)tokenInput.value=token;
   render(data);say('بيانات الطلب محدثة.');
   return true;
  }
@@ -76,7 +81,7 @@
   e.preventDefault();
   const d=Object.fromEntries(new FormData(form));
   result.hidden=true;
-  await loadTracking(d.booking_id.trim(),d.cancel_token.trim());
+  await loadTracking(d.booking_id.trim().toUpperCase(),d.cancel_token.trim().toUpperCase());
  });
  waybillFile?.addEventListener('change',()=>{
   const f=waybillFile.files?.[0];waybillPreview.hidden=!f;
@@ -93,7 +98,11 @@
   const path='waybills/'+active.id+'/'+crypto.randomUUID()+'.'+ext;
   const upload=await db.storage.from('shipment-waybills').upload(path,file,{contentType:file.type,upsert:false});
   if(upload.error){button.disabled=false;button.textContent='إرسال البوليصة وتحديث التتبع';out.textContent='فشل رفع الصورة. حاول مرة أخرى.';return}
-  const {data,error}=await db.rpc('submit_public_shipment_waybill',{
+  const shortCode=!!active.code;
+  const {data,error}=await db.rpc(shortCode?'submit_public_shipment_waybill_by_code':'submit_public_shipment_waybill',shortCode?{
+   p_tracking_code:active.code,p_access_code:active.token,p_carrier:d.carrier,
+   p_tracking_number:d.tracking_number,p_waybill_path:path
+  }:{
    p_booking_id:active.id,p_cancel_token:active.token,p_carrier:d.carrier,
    p_tracking_number:d.tracking_number,p_waybill_path:path
   });
@@ -103,7 +112,7 @@
   await loadTracking(active.id,active.token);
  });
  $('#trackAnother').addEventListener('click',()=>{
-  result.hidden=true;lookup.hidden=false;form.reset();active={id:null,token:null};tokenVisible=false;$('#trackingAccessToken').textContent='••••••••••••';$('#toggleTrackingToken').textContent='إظهار الرمز';say('أدخل بيانات الطلب اللي عايز تتابعه.');
+  result.hidden=true;lookup.hidden=false;form.reset();active={id:null,token:null,code:null};tokenVisible=false;$('#trackingAccessToken').textContent='••••••••••••';$('#toggleTrackingToken').textContent='إظهار الرمز';say('أدخل بيانات الطلب اللي عايز تتابعه.');
   try{sessionStorage.removeItem('elgendefix_tracking_after_booking')}catch(e){}
  });
  $('#toggleTrackingToken').addEventListener('click',()=>{
@@ -123,19 +132,19 @@
   }catch(e){$('#copyTrackingCredentials').textContent='تعذر النسخ';}
  });
  $('#refreshTracking').addEventListener('click',async()=>{
-  if(active.id)await loadTracking(active.id,active.token);
+  if(active.id)await loadTracking(active.code||active.id,active.token);
  });
  window.setInterval(()=>{
   if(active.id&&!document.hidden&&!refreshing){
    refreshing=true;
-   loadTracking(active.id,active.token).finally(()=>{refreshing=false});
+   loadTracking(active.code||active.id,active.token).finally(()=>{refreshing=false});
   }
  },45000);
  try{
   const stored=sessionStorage.getItem('elgendefix_tracking_after_booking');
   if(stored){
    const d=JSON.parse(stored);
-   if(d?.bookingId&&d?.token){loadTracking(d.bookingId,d.token);say('تم استلام طلبك. دي صفحة متابعة رحلته من البداية.')}
+   if(d?.token&&(d?.trackingCode||d?.bookingId)){loadTracking(d.trackingCode||d.bookingId,d.token);say('تم استلام طلبك. دي صفحة متابعة رحلته من البداية.')}
   }
  }catch(e){/* storage can be unavailable; manual tracking remains available */}
 })();
