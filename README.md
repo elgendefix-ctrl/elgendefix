@@ -10,23 +10,20 @@
 - لوحة المسؤول: `admin.html`
 
 ## لوحة المسؤول
-تسجيل الدخول عبر Google فقط. لا يصبح حساب Google مسؤولًا بمجرد تسجيل الدخول؛ يجب إضافة UUID الخاص به إلى `public.admin_users`. بعد أن يسجل المسؤول الدخول إلى الموقع مرة واحدة، ابحث عن حسابه في Supabase Authentication → Users، وانسخ UUID، ثم نفّذ في SQL Editor:
+تسجيل الدخول عبر Google فقط. صلاحية المسؤول لا تعتمد على بيانات الملف الشخصي أو بيانات Google القابلة للتعديل؛ مصدرها جدول `public.admin_users` المرتبط مباشرة بمعرّف المستخدم في `auth.users`.
 
-```sql
-insert into public.admin_users(user_id)
-values ('PASTE-AUTH-USER-UUID-HERE')
-on conflict (user_id) do nothing;
-```
+حساب المسؤول الأساسي المصرّح به للموقع هو `elgendefix@gmail.com`. عند إضافة مسؤول آخر، يجب أولًا أن يسجل الدخول مرة واحدة، ثم يُضاف UUID الخاص به إلى `public.admin_users` من SQL Editor. لا تمنح الصلاحية لأي حساب غير موثوق.
 
-لا تمنح هذه الصلاحية لأي حساب غير موثوق. صلاحية المسؤول محفوظة في جدول منفصل ولا تعتمد على بيانات الملف الشخصي القابلة للتعديل.
-
-## Supabase
+## الملفات وقاعدة البيانات
 - Project ref: `ddaowmiymnmscuwzyykc`
-- المفتاح الموجود في `config.js` هو publishable key فقط. لا تضع service_role أو secret key في ملفات الموقع.
-- الجداول: `bookings`, `inquiries`, `service_records`, `reviews`, `admin_users`.
-- الطلبات والاستفسارات لا يمكن قراءتها من الزوار؛ الوصول إليها للمسؤولين فقط.
+- إعدادات المتصفح في `config.js` تستخدم Project URL وpublishable key فقط. لا تضع service_role أو secret key في ملفات الموقع.
+- الجداول: `profiles`, `admin_users`, `bookings`, `inquiries`, `service_records`, `reviews`.
+- جدول `profiles` مرتبط بـ `auth.users`؛ ويُنشأ صف المستخدم تلقائيًا بواسطة trigger عند تسجيل الدخول/إنشاء الحساب لأول مرة، مع backfill للحسابات الموجودة.
+- صلاحيات `profiles` محمية بـ RLS: كل مستخدم يقرأ ويحدّث اسمه وصورة حسابه فقط.
+- `admin_users` يمنح قراءة صف المستخدم نفسه للمستخدم المسجل، ويظل محميًا بسياسة RLS. لا يستطيع الزائر أو المستخدم العادي إضافة نفسه كمسؤول.
+- الحجوزات والاستفسارات لا يمكن قراءتها من الزوار؛ الوصول إليها للمسؤولين فقط. إنشاء الحجز والاستفسار العام يتم عبر RPC محدد.
 - متابعة الحجز تتطلب رقم الحجز ورمزًا سريًا عشوائيًا يتم إظهاره مرة واحدة عند إنشاء الحجز.
-- استفسارات الزوار تُسجّل عبر RPC، ولا يمكن للزوار قراءة الاستفسارات أو تغيير حالتها.
+- ملف SQL المرجعي لإعداد جدول الملفات الشخصية ومنح أقل الصلاحيات اللازمة: `database/setup_profiles_and_permissions.sql`.
 
 ## النشر
 GitHub Pages → Settings → Pages → Deploy from branch → `main` / `/(root)`.
