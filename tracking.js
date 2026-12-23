@@ -38,7 +38,7 @@
   $('#trackingAccessId').textContent=b.booking_id;
   $('#trackingAccessToken').textContent=tokenVisible?active.token:'••••••••••••';
   $('#trackingLastUpdated').textContent='آخر تحديث: '+dateTime(new Date().toISOString());
-  const percent=cancelled?0:Math.round(Math.max(0,index)/(stages.length-1)*100);
+  const percent=cancelled?0:Math.round((Math.max(0,index)+1)/stages.length*100);
   $('#trackingProgressText').textContent=cancelled?'متوقف':percent+'%';
   $('#trackingProgressBar').style.width=percent+'%';
   $('#trackingStages').innerHTML=stages.map((s,i)=>{
@@ -103,7 +103,7 @@
   await loadTracking(active.id,active.token);
  });
  $('#trackAnother').addEventListener('click',()=>{
-  result.hidden=true;lookup.hidden=false;form.reset();active={id:null,token:null};say('أدخل بيانات الطلب اللي عايز تتابعه.');
+  result.hidden=true;lookup.hidden=false;form.reset();active={id:null,token:null};tokenVisible=false;$('#trackingAccessToken').textContent='••••••••••••';$('#toggleTrackingToken').textContent='إظهار الرمز';say('أدخل بيانات الطلب اللي عايز تتابعه.');
   try{sessionStorage.removeItem('elgendefix_tracking_after_booking')}catch(e){}
  });
  $('#toggleTrackingToken').addEventListener('click',()=>{
