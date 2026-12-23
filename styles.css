@@ -766,3 +766,62 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
   .keyboard-visual{grid-template-columns:minmax(0,1fr) 72px 92px;gap:4px;padding:5px}
   .kb-row button,.kb-arrow-pad button{font-size:6px}
 }
+
+
+/* Professional, aligned numpad: true 4-column / 5-row grid */
+.keyboard-numpad{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(5,minmax(0,1fr));
+  gap:5px;
+  align-content:stretch;
+  min-height:0;
+  height:100%;
+  padding:9px;
+  border:1px solid #4a4a4a;
+  border-radius:10px;
+  background:linear-gradient(155deg,#1d1d1d,#0c0c0c);
+  box-shadow:inset 0 1px 12px #0009,0 5px 15px #0005;
+}
+.keyboard-numpad .kb-row{display:contents}
+.keyboard-numpad .kb-row button,
+.keyboard-numpad .kb-row button.kb-tall,
+.keyboard-numpad .kb-row button.kb-double{
+  position:relative;
+  inset:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  height:auto;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:3px 1px;
+  flex:none;
+  font-size:10px;
+  border-radius:5px;
+}
+.keyboard-numpad [data-code="NumLock"]{grid-area:1 / 1}
+.keyboard-numpad [data-code="NumpadDivide"]{grid-area:1 / 2}
+.keyboard-numpad [data-code="NumpadMultiply"]{grid-area:1 / 3}
+.keyboard-numpad [data-code="NumpadSubtract"]{grid-area:1 / 4}
+.keyboard-numpad [data-code="Numpad7"]{grid-area:2 / 1}
+.keyboard-numpad [data-code="Numpad8"]{grid-area:2 / 2}
+.keyboard-numpad [data-code="Numpad9"]{grid-area:2 / 3}
+.keyboard-numpad [data-code="NumpadAdd"]{grid-area:2 / 4 / 4 / 5}
+.keyboard-numpad [data-code="Numpad4"]{grid-area:3 / 1}
+.keyboard-numpad [data-code="Numpad5"]{grid-area:3 / 2}
+.keyboard-numpad [data-code="Numpad6"]{grid-area:3 / 3}
+.keyboard-numpad [data-code="Numpad1"]{grid-area:4 / 1}
+.keyboard-numpad [data-code="Numpad2"]{grid-area:4 / 2}
+.keyboard-numpad [data-code="Numpad3"]{grid-area:4 / 3}
+.keyboard-numpad [data-code="NumpadEnter"]{grid-area:4 / 4 / 6 / 5}
+.keyboard-numpad [data-code="Numpad0"]{grid-area:5 / 1 / 6 / 3}
+.keyboard-numpad [data-code="NumpadDecimal"]{grid-area:5 / 3}
+@media(max-width:760px){
+  .keyboard-numpad{gap:3px;padding:5px}
+  .keyboard-numpad .kb-row button,
+  .keyboard-numpad .kb-row button.kb-tall,
+  .keyboard-numpad .kb-row button.kb-double{font-size:7px;border-radius:3px}
+}
