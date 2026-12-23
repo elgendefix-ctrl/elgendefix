@@ -24,7 +24,6 @@
  logoutBtn?.addEventListener('click',async()=>{await db.auth.signOut();await syncCustomer();});
  db?.auth.onAuthStateChange(()=>{Promise.resolve().then(()=>syncCustomer())});syncCustomer();
  const date=$('#bookingForm [name="preferred_date"]');if(date)date.min=new Date().toISOString().slice(0,10);
- const menu=$('.menu-toggle');menu?.addEventListener('click',()=>document.querySelector('.topbar nav')?.classList.toggle('open'));
  async function loadPublic(){if(!db)return;const [w,r]=await Promise.all([db.from('service_records').select('id,title,device_type,description,image_url').eq('is_published',true).order('created_at',{ascending:false}).limit(9),db.from('reviews').select('id,customer_name,rating,comment').eq('is_published',true).order('created_at',{ascending:false}).limit(12)]);
  if(!w.error&&w.data.length)$('#workGrid').innerHTML=w.data.map(x=>'<article class="work-card">'+(x.image_url?'<img loading="lazy" src="'+esc(x.image_url)+'" alt="'+esc(x.title)+'">':'<div class="work-placeholder">ELGENDE FIX</div>')+'<div><h3>'+esc(x.title)+'</h3><p>'+esc(x.device_type)+' — '+esc(x.description)+'</p></div></article>').join('');
  if(!r.error&&r.data.length)$('#reviewsGrid').innerHTML=r.data.map(x=>'<article class="review-card"><strong>'+esc(x.customer_name)+'</strong><div class="rating">'+('★'.repeat(x.rating))+('☆'.repeat(5-x.rating))+'</div><p>'+esc(x.comment)+'</p></article>').join('');}
