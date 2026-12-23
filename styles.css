@@ -325,3 +325,57 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .motion-ready .reveal-on-scroll{opacity:1;transform:none}
 }
+
+
+/* Clear navigation, service catalog and page transitions */
+.topbar{gap:clamp(10px,1.8vw,24px);padding-inline:clamp(16px,4vw,72px)}
+.topbar nav{flex:1;justify-content:center;align-items:center;gap:clamp(10px,1.4vw,22px);white-space:nowrap}
+.topbar nav a{font-size:clamp(10px,.85vw,12px);padding:10px 2px}
+.topbar nav a[aria-current="page"]{color:#ffd400}
+.topbar nav a[aria-current="page"]::after{width:100%}
+.topbar .nav-cta{white-space:nowrap}
+.topbar .menu-toggle{display:none;flex:0 0 auto;border:1px solid #ffd40066;border-radius:9px;padding:7px 11px;color:#ffd400;background:#111}
+.admin-main-nav{display:flex}
+.admin-toolbar{gap:15px}
+.admin-help{color:#bbb;font-size:12px;line-height:1.9}
+#catalogForm{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;max-width:720px}
+#catalogForm label:first-child,#catalogForm label:nth-child(3),#catalogForm button,#catalogMessage{grid-column:1/-1}
+#catalogForm .button{margin-top:5px}
+.admin-item>div:last-child{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.service-price{display:block;margin-top:8px;color:#ffd400;font-size:13px;font-weight:800}
+.full-field{grid-column:1/-1}
+.payment-preview{padding:12px;margin:10px 0 18px;border:1px dashed #ffd400;border-radius:10px;color:#ffd400;font-size:12px}
+.page-enter{opacity:.01}
+.page-enter.page-enter-active{opacity:1;transition:opacity .24s ease}
+.page-leaving{opacity:0;transform:translateY(5px);transition:opacity .14s ease,transform .14s ease;pointer-events:none}
+.page-wrap,.admin-wrap{animation:pageContentIn .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageContentIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1100px) and (min-width:851px){
+ .topbar{padding-inline:18px;gap:10px}
+ .topbar nav{gap:10px}
+ .topbar nav a{font-size:10px}
+ .topbar .nav-cta{padding:8px 10px;font-size:10px}
+}
+@media(max-width:850px){
+ .topbar{height:72px;position:sticky;top:0;padding-inline:5%;gap:10px}
+ .topbar .menu-toggle{display:block}
+ .topbar nav,.topbar .admin-main-nav{
+  display:none;position:absolute;top:72px;right:0;left:0;z-index:80;
+  padding:15px 6% 20px;background:#101010;border-bottom:1px solid #ffd40055;
+  box-shadow:0 18px 38px #000a;flex-direction:column;align-items:stretch;gap:3px;
+  white-space:normal
+ }
+ .topbar nav.open,.topbar .admin-main-nav.open{display:flex}
+ .topbar nav a{font-size:13px;padding:10px 5px;border-bottom:1px solid #ffffff0d}
+ .topbar .nav-cta{margin-inline-start:auto;margin-inline-end:0}
+ #catalogForm{grid-template-columns:1fr}
+ #catalogForm label,#catalogForm button,#catalogForm .form-message{grid-column:1}
+}
+@media(max-width:560px){
+ .topbar .nav-cta{font-size:10px;padding:8px 10px}
+ .admin-item>div:last-child{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-enter,.page-enter.page-enter-active,.page-leaving{opacity:1;transform:none;transition:none}
+ .page-wrap,.admin-wrap{animation:none}
+}
