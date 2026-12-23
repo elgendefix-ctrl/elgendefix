@@ -39,18 +39,50 @@
  });
  $('#logout').onclick=async()=>{if(db){await db.auth.signOut();await session()}};
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['bookings','catalog','work','reviews','inquiries'].forEach(k=>$('#'+k+'Tab').hidden=k!==b.dataset.tab)});
- const statuses={pending:'قيد المراجعة',confirmed:'تم التأكيد',in_progress:'جاري الصيانة',completed:'مكتمل',cancelled:'ملغي'};
+ const statuses={
+  pending:'قيد المراجعة',
+  confirmed:'تمت مراجعة الطلب',
+  awaiting_customer_shipment:'في انتظار بوليصة الشحن',
+  customer_shipped:'الجهاز في طريقه إلينا',
+  received:'تم استلام الجهاز',
+  diagnosing:'جاري فحص الجهاز',
+  in_progress:'جاري الصيانة',
+  ready:'الصيانة اكتملت',
+  return_shipped:'تم شحن الجهاز للعميل',
+  completed:'تم التسليم',
+  cancelled:'ملغي'
+ };
  async function loadBookings(){
   const {data,error}=await db.from('bookings').select('*').order('created_at',{ascending:false});
   const root=$('#bookingsList');if(error){root.textContent='تعذر تحميل الطلبات.';return}
+  const {data:eventRows}=await db.from('booking_tracking_events').select('booking_id,title,created_at').order('created_at',{ascending:true});
+  const grouped={};
+  (eventRows||[]).forEach(ev=>(grouped[ev.booking_id]??=[]).push(ev));
   const rows=await Promise.all((data||[]).map(async x=>{
-   let proof='';
+   let proof='',waybill='',returnWaybill='';
    if(x.payment_proof_path){const {data:signed}=await db.storage.from('payment-proofs').createSignedUrl(x.payment_proof_path,300);if(signed?.signedUrl)proof='<p><a class="mini-action" target="_blank" rel="noreferrer" href="'+esc(signed.signedUrl)+'">عرض صورة التحويل</a></p>'}
+   if(x.inbound_waybill_path){const {data:signed}=await db.storage.from('shipment-waybills').createSignedUrl(x.inbound_waybill_path,300);if(signed?.signedUrl)waybill='<p><a class="mini-action" target="_blank" rel="noreferrer" href="'+esc(signed.signedUrl)+'">عرض بوليصة شحن العميل</a></p>'}
+   if(x.return_waybill_path){const {data:signed}=await db.storage.from('shipment-waybills').createSignedUrl(x.return_waybill_path,300);if(signed?.signedUrl)returnWaybill='<p><a class="mini-action" target="_blank" rel="noreferrer" href="'+esc(signed.signedUrl)+'">عرض بوليصة الإرجاع</a></p>'}
    const service=x.service_product_title?'<p><strong>'+esc(x.service_product_title)+'</strong> · '+Number(x.service_price||0).toLocaleString('ar-EG')+' جنيه</p>':'';
-   return '<article class="admin-item"><div><b>'+esc(x.customer_name)+'</b><p>'+esc(x.phone)+' · '+esc(x.device_type)+' · '+esc(x.preferred_date||'بدون موعد')+'</p>'+service+'<p>'+esc(x.issue)+'</p>'+proof+'<small>'+new Date(x.created_at).toLocaleString('ar-EG')+'</small></div><div><select data-status="'+x.id+'">'+Object.entries(statuses).map(([k,v])=>'<option value="'+k+'" '+(x.status===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div></article>';
+   const inbound=(x.inbound_carrier||x.inbound_tracking_number)?'<p>شحن العميل: <strong>'+esc(x.inbound_carrier||'شركة غير محددة')+'</strong> · رقم التتبع: '+esc(x.inbound_tracking_number||'—')+'</p>':'';
+   const outbound=(x.return_carrier||x.return_tracking_number)?'<p>شحنة الإرجاع: <strong>'+esc(x.return_carrier||'شركة غير محددة')+'</strong> · رقم التتبع: '+esc(x.return_tracking_number||'—')+'</p>':'';
+   const history=(grouped[x.id]||[]).map(ev=>'<small class="admin-tracking-event">'+esc(ev.title)+' · '+new Date(ev.created_at).toLocaleString('ar-EG')+'</small>').join('');
+   return '<article class="admin-item booking-admin-item"><div><b>'+esc(x.customer_name)+'</b><p>'+esc(x.phone)+' · '+esc(x.device_type)+' · '+esc(x.preferred_date||'بدون موعد')+'</p>'+service+'<p>'+esc(x.issue)+'</p>'+proof+inbound+waybill+outbound+returnWaybill+'<small>'+new Date(x.created_at).toLocaleString('ar-EG')+'</small><div class="admin-tracking-history">'+history+'</div></div><div><select data-status="'+x.id+'">'+Object.entries(statuses).map(([k,v])=>'<option value="'+k+'" '+(x.status===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div></article>';
   }));
   root.innerHTML=rows.length?rows.join(''):'<p>لا توجد طلبات حتى الآن.</p>';
-  root.querySelectorAll('[data-status]').forEach(s=>s.onchange=async()=>{const {error}=await db.from('bookings').update({status:s.value}).eq('id',s.dataset.status);if(error)alert('فشل تحديث الحالة');else await loadBookings()});
+  root.querySelectorAll('[data-status]').forEach(s=>s.onchange=async()=>{
+   const patch={status:s.value};
+   if(s.value==='return_shipped'){
+    const carrier=prompt('اكتب اسم شركة الشحن اللي هترجع الجهاز للعميل:');
+    if(!carrier?.trim()){await loadBookings();return}
+    const tracking=prompt('اكتب رقم بوليصة / تتبع شحنة الإرجاع:');
+    if(!tracking?.trim()){await loadBookings();return}
+    patch.return_carrier=carrier.trim();patch.return_tracking_number=tracking.trim();
+   }
+   const {error}=await db.from('bookings').update(patch).eq('id',s.dataset.status);
+   if(error){alert('فشل تحديث حالة الطلب: '+error.message);await loadBookings()}
+   else await loadBookings();
+  });
  }
  async function loadCatalog(){
   const {data,error}=await db.from('service_catalog').select('*').order('created_at',{ascending:false});
