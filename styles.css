@@ -857,3 +857,5 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 .notification-item time{font:9px Arial;color:#888}
 .notification-empty{padding:18px 8px;text-align:center;color:#888;font:11px 'Cairo'}
 @media(max-width:760px){.site-notifications{margin-inline:2px}.notification-bell{width:35px;height:35px}.notification-menu{left:auto;right:0}}
+/* Delivered booking is permanently locked in the admin list. */
+.admin-lock-status{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid rgba(255,212,0,.35);border-radius:10px;color:#ffd400;background:rgba(255,212,0,.08);font-size:.85rem;font-weight:700;white-space:nowrap}
