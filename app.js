@@ -6,8 +6,21 @@
  const token=()=>{const b=new Uint8Array(32);crypto.getRandomValues(b);return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')};
  $('#year').textContent=new Date().getFullYear();
  const loginBtn=$('#googleCustomerLogin'),logoutBtn=$('#customerLogout');
- async function syncCustomer(){if(!db)return;const {data}=await db.auth.getSession();const u=data.session?.user; if(loginBtn)loginBtn.hidden=!!u;if(logoutBtn)logoutBtn.hidden=!u;if(u){const name=u.user_metadata?.full_name||u.email||'حسابك';const n=$('#bookingForm [name="customer_name"]');if(n&&!n.value)n.value=name;}}
- loginBtn?.addEventListener('click',async()=>{const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.hash}});if(error)alert('تعذر بدء تسجيل الدخول باستخدام Google.');});
+ async function syncCustomer(){
+  if(!db)return;
+  const {data}=await db.auth.getSession();const u=data.session?.user;
+  if(loginBtn)loginBtn.hidden=!!u;if(logoutBtn)logoutBtn.hidden=!u;
+  if(u){
+   const {data:profile}=await db.from('profiles').select('full_name').eq('id',u.id).maybeSingle();
+   const name=profile?.full_name||u.user_metadata?.full_name||u.user_metadata?.name||u.email||'حسابك';
+   const n=$('#bookingForm [name="customer_name"]');if(n&&!n.value)n.value=name;
+  }
+ }
+ loginBtn?.addEventListener('click',async()=>{
+  if(!db){alert('الاتصال بقاعدة البيانات غير جاهز.');return}
+  const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.hash}});
+  if(error)alert('تعذر بدء تسجيل الدخول باستخدام Google: '+error.message);
+ });
  logoutBtn?.addEventListener('click',async()=>{await db.auth.signOut();await syncCustomer();});
  db?.auth.onAuthStateChange(()=>syncCustomer());syncCustomer();
  const date=$('#bookingForm [name="preferred_date"]');if(date)date.min=new Date().toISOString().slice(0,10);
