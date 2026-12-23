@@ -9,7 +9,6 @@
  const nice=e=>({' ':'Space','Escape':'Esc','ArrowUp':'↑','ArrowDown':'↓','ArrowLeft':'←','ArrowRight':'→','Control':'Ctrl','Alt':'Alt','Meta':'Win','Backspace':'Backspace','CapsLock':'Caps Lock'}[e.key]||e.key);
  window.addEventListener('keydown',e=>{
   if(e.target?.matches('input,textarea,select'))return;
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
   const label=nice(e);tested.add(e.code);
   const key=$('#keyboardVisual [data-code="'+CSS.escape(e.code)+'"]');
   if(key)key.classList.add('tested','pressed');
