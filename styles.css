@@ -724,3 +724,45 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 .keyboard-numpad .kb-row:has(.kb-tall) button:nth-child(3){margin-right:0}
 .tester-result-line{background:#0a0a0a}
 @media(max-width:700px){.keyboard-visual{min-width:1000px}.keyboard-visual-wrap:after{content:"اسحب يمين وشمال لمشاهدة كل أزرار الكيبورد";display:block;color:#aaa;font-size:10px;text-align:center;padding-top:7px}}
+
+
+/* Keyboard tester: fit the complete keyboard in the available screen width */
+.keyboard-visual-wrap{overflow-x:hidden;padding:8px 0 14px}
+.keyboard-visual{
+  min-width:0;
+  width:100%;
+  grid-template-columns:minmax(0,1fr) 112px 142px;
+  gap:8px;
+  padding:12px;
+}
+.keyboard-main,.keyboard-nav,.keyboard-numpad{gap:6px}
+.kb-row{gap:3px;min-height:40px}
+.kb-row button,.kb-arrow-pad button{
+  min-height:36px;
+  padding:3px 1px;
+  font-size:9px;
+  border-bottom-width:3px;
+  border-radius:5px;
+}
+.kb-row button.kb-tall{min-height:75px}
+.keyboard-nav .kb-row{min-height:40px}
+.kb-arrow-pad{min-height:78px;gap:3px}
+.keyboard-numpad .kb-row{min-height:40px}
+.keyboard-numpad .kb-row button.kb-tall{min-height:75px;height:75px}
+.keyboard-numpad .kb-row button.kb-enter{bottom:-40px}
+@media(max-width:760px){
+  .keyboard-visual-wrap:after{display:none}
+  .keyboard-visual{grid-template-columns:minmax(0,1fr) 86px 108px;gap:5px;padding:7px}
+  .keyboard-main,.keyboard-nav,.keyboard-numpad{gap:4px}
+  .kb-row{gap:2px;min-height:32px}
+  .kb-row button,.kb-arrow-pad button{min-height:29px;font-size:7px;padding:2px 0;border-radius:3px}
+  .kb-row button.kb-tall{min-height:61px}
+  .keyboard-nav .kb-row,.keyboard-numpad .kb-row{min-height:32px}
+  .kb-arrow-pad{min-height:61px;gap:2px}
+  .keyboard-numpad .kb-row button.kb-tall{min-height:61px;height:61px}
+  .keyboard-numpad .kb-row button.kb-enter{bottom:-32px}
+}
+@media(max-width:390px){
+  .keyboard-visual{grid-template-columns:minmax(0,1fr) 72px 92px;gap:4px;padding:5px}
+  .kb-row button,.kb-arrow-pad button{font-size:6px}
+}
