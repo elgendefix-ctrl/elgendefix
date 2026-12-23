@@ -76,3 +76,6 @@ footer>a:not(.brand){color:#ffd400}
 .nav-cta{border-color:#666;color:#fff}
 .nav-cta span{color:#ffd400}
 @media(max-width:760px){.topbar nav.open{background:#111;color:#fff}}
+
+/* Dedicated customer pages */
+.page-wrap{min-height:72vh;max-width:1050px;margin:0 auto;padding-top:75px;padding-bottom:90px}.page-wrap h1{font-size:clamp(38px,5vw,62px);margin:14px 0}.page-lead{color:#c5c5c5;line-height:2;margin:0 0 28px}.page-form{max-width:760px;margin-top:25px}.tracking-result{margin-top:22px;padding:20px;border:1px solid #ffd400;background:#101010;color:#fff;line-height:2}.tracking-result h3{color:#ffd400}@media(max-width:760px){.page-wrap{padding:55px 7%}.topbar nav.open{z-index:10}}
