@@ -12,7 +12,7 @@ body{background:#090d18;color:#f3f6fa}
 @media(max-width:760px){.cancel-section{grid-template-columns:1fr}.topbar nav.open{display:flex;position:absolute;top:84px;right:0;left:0;background:#111b2a;padding:20px;flex-direction:column}}
 
 
-/* ELGENDE FIX — black, yellow & white palette */
+/* ELGANDE T FIX — black, yellow & white palette */
 :root{
  --ink:#050505;
  --paper:#080808;
@@ -81,7 +81,7 @@ footer>a:not(.brand){color:#ffd400}
 .page-wrap{min-height:72vh;max-width:1050px;margin:0 auto;padding-top:75px;padding-bottom:90px}.page-wrap h1{font-size:clamp(38px,5vw,62px);margin:14px 0}.page-lead{color:#c5c5c5;line-height:2;margin:0 0 28px}.page-form{max-width:760px;margin-top:25px}.tracking-result{margin-top:22px;padding:20px;border:1px solid #ffd400;background:#101010;color:#fff;line-height:2}.tracking-result h3{color:#ffd400}@media(max-width:760px){.page-wrap{padding:55px 7%}.topbar nav.open{z-index:10}}
 
 
-/* ELGENDE FIX — polished studio motion & visual system */
+/* ELGANDE T FIX — polished studio motion & visual system */
 :root{
   --accent:#ffd400;
   --accent-soft:rgba(255,212,0,.12);
