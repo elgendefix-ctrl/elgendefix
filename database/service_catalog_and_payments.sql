@@ -22,8 +22,15 @@ drop policy if exists "Active services are visible to everyone" on public.servic
 create policy "Active services are visible to everyone" on public.service_catalog for select to anon,authenticated
 using (is_active or (select private.is_admin()));
 drop policy if exists "Admins manage service catalog" on public.service_catalog;
-create policy "Admins manage service catalog" on public.service_catalog for all to authenticated
+drop policy if exists "Admins insert service catalog" on public.service_catalog;
+drop policy if exists "Admins update service catalog" on public.service_catalog;
+drop policy if exists "Admins delete service catalog" on public.service_catalog;
+create policy "Admins insert service catalog" on public.service_catalog for insert to authenticated
+with check ((select private.is_admin()));
+create policy "Admins update service catalog" on public.service_catalog for update to authenticated
 using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "Admins delete service catalog" on public.service_catalog for delete to authenticated
+using ((select private.is_admin()));
 alter table public.bookings
  add column if not exists service_product_id uuid references public.service_catalog(id) on delete set null,
  add column if not exists service_product_title text,
