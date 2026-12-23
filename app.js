@@ -5,6 +5,11 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const token=()=>{const b=new Uint8Array(32);crypto.getRandomValues(b);return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')};
  $('#year').textContent=new Date().getFullYear();
+ const loginBtn=$('#googleCustomerLogin'),logoutBtn=$('#customerLogout');
+ async function syncCustomer(){if(!db)return;const {data}=await db.auth.getSession();const u=data.session?.user; if(loginBtn)loginBtn.hidden=!!u;if(logoutBtn)logoutBtn.hidden=!u;if(u){const name=u.user_metadata?.full_name||u.email||'حسابك';const n=$('#bookingForm [name="customer_name"]');if(n&&!n.value)n.value=name;}}
+ loginBtn?.addEventListener('click',async()=>{const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.hash}});if(error)alert('تعذر بدء تسجيل الدخول باستخدام Google.');});
+ logoutBtn?.addEventListener('click',async()=>{await db.auth.signOut();await syncCustomer();});
+ db?.auth.onAuthStateChange(()=>syncCustomer());syncCustomer();
  const date=$('#bookingForm [name="preferred_date"]');if(date)date.min=new Date().toISOString().slice(0,10);
  const menu=$('.menu-toggle');menu?.addEventListener('click',()=>document.querySelector('.topbar nav')?.classList.toggle('open'));
  async function loadPublic(){if(!db)return;const [w,r]=await Promise.all([db.from('service_records').select('id,title,device_type,description,image_url').eq('is_published',true).order('created_at',{ascending:false}).limit(9),db.from('reviews').select('id,customer_name,rating,comment').eq('is_published',true).order('created_at',{ascending:false}).limit(12)]);
