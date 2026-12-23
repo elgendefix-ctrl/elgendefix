@@ -834,3 +834,26 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 .scroll-stage.is-reversed .scroll-stage-icon,.scroll-stage.is-reversed .scroll-stage-live{color:#ff5555}
 .scroll-stage.is-reversed .scroll-stage-live{font-weight:900;letter-spacing:1.2px}
 @keyframes scrollReversePulse{0%{box-shadow:0 0 0 0 #ff454500}50%{box-shadow:0 0 0 5px #ff454566}100%{box-shadow:0 0 0 3px #ff454533}}
+
+
+/* Realtime notification center */
+.site-notifications{position:relative;display:inline-flex;align-items:center;margin-inline:5px;z-index:80}
+.notification-bell{position:relative;width:40px;height:40px;border:1px solid #4b4b4b;border-radius:9px;background:#111;color:#ffd400;font-size:21px;cursor:pointer;display:grid;place-items:center}
+.notification-count{position:absolute;top:-6px;left:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#ff4545;color:#fff;font:800 10px Arial;display:grid;place-items:center}
+.notification-count[hidden]{display:none}
+.notification-menu{position:absolute;top:calc(100% + 10px);left:0;width:min(350px,calc(100vw - 28px));max-height:430px;overflow:auto;background:#101010;border:1px solid #514400;border-radius:12px;box-shadow:0 16px 40px #000b;padding:10px}
+.notification-menu[hidden]{display:none}
+.notification-menu>header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 4px 10px;border-bottom:1px solid #333;color:#fff}
+.notification-menu>header strong{font:800 14px 'Cairo'}
+.notification-permission{border:1px solid #665500;background:#1b1808;color:#ffd400;border-radius:6px;padding:5px 8px;font:700 9px 'Cairo';cursor:pointer}
+.notification-items{display:grid;gap:6px;padding-top:8px}
+.notification-item{display:flex;gap:9px;align-items:flex-start;padding:10px;border-radius:8px;background:#171717;color:#eee;text-decoration:none;border:1px solid #292929}
+.notification-item.unread{border-color:#6b5900;background:#201c0b}
+.notification-dot{width:7px;height:7px;flex:none;margin-top:6px;border-radius:50%;background:#ffd400}
+.notification-item:not(.unread) .notification-dot{background:#555}
+.notification-item>span:last-child{min-width:0;display:grid;gap:3px}
+.notification-item strong{font:800 11px 'Cairo'}
+.notification-item small{font:500 10px/1.8 'Cairo';color:#bbb}
+.notification-item time{font:9px Arial;color:#888}
+.notification-empty{padding:18px 8px;text-align:center;color:#888;font:11px 'Cairo'}
+@media(max-width:760px){.site-notifications{margin-inline:2px}.notification-bell{width:35px;height:35px}.notification-menu{left:auto;right:0}}
