@@ -86,7 +86,13 @@
   if(error)return say('تعذر إرسال الطلب: '+(error.message||'راجع البيانات وحاول مرة أخرى.'),true);
   const chosen=products.find(x=>x.id===d.service_product_id);
   form.reset();preview.hidden=true;catalog.dispatchEvent(new Event('change'));
-  say('تم استلام طلبك بنجاح!'+(chosen?' الخدمة: '+chosen.title+' — '+money(chosen.price)+' جنيه.':'')+' رقم الحجز: '+data+' | رمز المتابعة والإلغاء: '+cancel+' — احتفظ بالبيانات دي.');
+  try{
+   sessionStorage.setItem('elgendefix_tracking_after_booking',JSON.stringify({bookingId:data,token:cancel}));
+   say('تم استلام طلبك بنجاح! هتتحول دلوقتي لصفحة متابعة الشحنة.');
+   window.location.assign('tracking.html?new=1');
+  }catch(storageError){
+   say('تم استلام طلبك بنجاح. رقم الحجز: '+data+' | رمز المتابعة: '+cancel+' — احتفظ بالبيانات وافتح صفحة متابعة الطلب.');
+  }
  });
  loadCatalog();
 })();
