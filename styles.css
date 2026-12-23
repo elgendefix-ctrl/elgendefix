@@ -505,3 +505,11 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 @media(max-width:800px){.tracking-lookup-form{grid-template-columns:1fr 1fr}.tracking-lookup-form button{grid-column:1/-1}.tracking-order-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.tracking-stage-list{grid-template-columns:repeat(3,minmax(0,1fr))}.tracking-stage:not(:nth-child(5n))::after{display:none}.tracking-stage{min-height:92px}}
 @media(max-width:560px){.tracking-lookup,.tracking-dashboard{padding:18px;margin-top:22px;border-radius:14px}.tracking-lookup-form,.waybill-form{grid-template-columns:1fr}.tracking-lookup-form button,.waybill-file,.waybill-form>button,.waybill-form>.form-message,.waybill-preview{grid-column:1}.tracking-topline{align-items:flex-start;flex-direction:column}.tracking-topline h2{font-size:21px}.tracking-order-meta{gap:7px}.tracking-order-meta>div{padding:10px}.tracking-stage-list{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-5px}.tracking-stage{min-height:89px}.tracking-stage-copy strong{font-size:8px}.tracking-history-heading{align-items:flex-start;flex-direction:column}.tracking-event-head{align-items:flex-start;flex-direction:column;gap:4px}.shipment-info-grid{grid-template-columns:1fr 1fr}.tracking-dashboard-footer{gap:10px}}
 @media(prefers-reduced-motion:reduce){.tracking-progress-track span{transition:none}}
+
+/* Admin booking shipment details */
+.booking-admin-item{align-items:flex-start}
+.admin-tracking-history{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.admin-tracking-event{display:inline-block;padding:5px 8px;border:1px solid #383838;border-radius:7px;color:#aaa;font-size:8px}
+.booking-admin-item>div:last-child{min-width:190px}
+.booking-admin-item>div:last-child select{width:100%}
+@media(max-width:650px){.booking-admin-item{flex-direction:column}.booking-admin-item>div:last-child{min-width:100%;width:100%}}
