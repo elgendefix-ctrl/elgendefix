@@ -1,4 +1,4 @@
--- Fix tracking event timestamp source; bookings has no updated_at column.
+-- Fix tracking event trigger timestamp source; bookings has no updated_at column.
 create or replace function private.log_booking_tracking_event()
 returns trigger language plpgsql security definer set search_path = ''
 as $$
