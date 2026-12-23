@@ -19,8 +19,8 @@
 <section class="tracking-lookup" id="trackingLookup">
  <div class="tracking-lookup-copy"><span class="tracking-search-icon">⌕</span><div><strong>افتح تفاصيل شحنتك</strong><small>استخدم رقم الحجز ورمز المتابعة اللي ظهروا بعد إرسال الطلب.</small></div></div>
  <form id="trackingForm" class="tracking-lookup-form">
-  <label>رقم الحجز<input name="booking_id" required placeholder="رقم الحجز"></label>
-  <label>رمز المتابعة<input name="cancel_token" type="password" required minlength="32" maxlength="128" placeholder="رمز المتابعة السري"></label>
+  <label>رقم الطلب<input name="booking_id" required maxlength="64" autocomplete="off" placeholder="مثال: EF-A72K9M"></label>
+  <label>رمز المتابعة<input name="cancel_token" type="password" required minlength="12" maxlength="128" autocomplete="off" placeholder="12 حرف أو رقم"></label>
   <button class="button primary" type="submit">تتبع الطلب <span>←</span></button>
  </form>
  <p id="trackingMessage" class="form-message" role="status"></p>
