@@ -19,7 +19,7 @@
   permissionBtn.disabled=true;permissionBtn.textContent='جاري التفعيل...';
   try{
    const result=await Notification.requestPermission();
-   if(result!=='granted'){permissionBtn.textContent=result==='denied'?'الإشعارات مرفوضة':'لم يتم السماح';return;}
+   if(result!=='granted'){permissionBtn.disabled=false;permissionBtn.textContent=result==='denied'?'الإشعارات مرفوضة':'لم يتم السماح';return;}
    const reg=await navigator.serviceWorker.ready;
    let sub=await reg.pushManager.getSubscription();
    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decodeKey(VAPID_PUBLIC_KEY)});
