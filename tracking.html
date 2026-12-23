@@ -41,6 +41,14 @@
    <p id="waybillMessage" class="form-message" role="status"></p>
   </form>
  </section>
+ <section class="waybill-panel completion-payment-panel" id="completionPaymentPanel" hidden>
+  <div class="waybill-heading"><span class="waybill-icon">₪</span><div><h3>ارفع صورة تحويل InstaPay</h3><p>الصيانة اكتملت. من فضلك ارفع صورة التحويل عشان نكمل إجراءات التسليم.</p></div></div>
+  <form id="completionPaymentForm" class="waybill-form">
+   <label class="waybill-file">صورة التحويل<input name="payment_proof" id="completionPaymentFile" type="file" required accept="image/jpeg,image/png,image/webp"><small>JPG أو PNG أو WEBP — بحد أقصى 5 ميجابايت.</small></label>
+   <div id="completionPaymentPreview" class="waybill-preview" hidden></div>
+   <button class="button primary" type="submit">إرسال صورة التحويل</button><p id="completionPaymentMessage" class="form-message" role="status"></p>
+  </form>
+ </section><p id="completionPaymentDone" class="form-message" hidden></p>
  <section class="tracking-history">
   <div class="tracking-history-heading"><h3>سجل حركة الطلب</h3><span>كل التحديثات بالتاريخ والوقت</span></div>
   <div id="trackingEvents" class="tracking-events"></div>
@@ -49,5 +57,5 @@
 </section>
 </main>
 <footer><a class="brand" href="index.html"><span class="brand-mark">E</span><span>ELGANDE T <b>FIX</b><small>TECH REPAIR STUDIO</small></span></a><a href="booking.html">حجز موعد</a><a href="account.html">حسابي</a><small>© ELGANDE T FIX</small></footer>
-<script src="config.js?v=20261223-account"></script><script src="tracking.js?v=20261223-account"></script><script src="motion.js"></script>
+<script src="config.js?v=20261223-account"></script><script src="notifications.js?v=20261223-notifications"></script><script src="tracking.js?v=20261223-insta"></script><script src="motion.js"></script>
 <script src="./pwa.js"></script><script src="./admin-nav.js?v=20261223-admin"></script></body></html>
