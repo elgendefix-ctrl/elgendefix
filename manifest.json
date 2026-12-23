@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ELGENDE FIX",
-  "short_name": "ELGENDE FIX",
-  "description": "احجز وتابع صيانة أجهزتك مع ELGENDE FIX",
+  "name": "ELGANDE T FIX",
+  "short_name": "ELGANDE T FIX",
+  "description": "احجز وتابع صيانة أجهزتك مع ELGANDE T FIX",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
