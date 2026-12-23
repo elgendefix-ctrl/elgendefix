@@ -9,5 +9,14 @@
  if(!w.error&&w.data.length)$('#workGrid').innerHTML=w.data.map(x=>'<article class="work-card">'+(x.image_url?'<img loading="lazy" src="'+esc(x.image_url)+'" alt="'+esc(x.title)+'">':'<div class="work-placeholder">ELGANDE T FIX</div>')+'<div><h3>'+esc(x.title)+'</h3><p>'+esc(x.device_type)+' — '+esc(x.description)+'</p></div></article>').join('');
  if(!r.error&&r.data.length)$('#reviewsGrid').innerHTML=r.data.map(x=>'<article class="review-card"><strong>'+esc(x.customer_name)+'</strong><div class="rating">'+('★'.repeat(x.rating))+('☆'.repeat(5-x.rating))+'</div><p>'+esc(x.comment)+'</p></article>').join('');}
  $('#reviewForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,msg=$('#reviewMessage'),b=form.querySelector('button');if(!db)return say(msg,'الاتصال بقاعدة البيانات غير جاهز.',true);const d=Object.fromEntries(new FormData(form));d.rating=Number(d.rating);b.disabled=true;const {error}=await db.from('reviews').insert({...d,is_published:false});b.disabled=false;if(error)return say(msg,'تعذر إرسال التقييم. حاول مرة أخرى.',true);form.reset();say(msg,'شكرًا ليك! تقييمك وصل وهيظهر بعد المراجعة.');});
+
+ const cyberDialog=$('#cyberServiceDialog'),cyberForm=$('#cyberServiceForm');
+ const openCyber=$('#openCyberService'),closeCyber=$('#closeCyberService');
+ if(cyberDialog&&cyberForm&&openCyber&&closeCyber){
+  openCyber.addEventListener('click',()=>{if(typeof cyberDialog.showModal==='function')cyberDialog.showModal();else cyberDialog.setAttribute('open','');});
+  closeCyber.addEventListener('click',()=>cyberDialog.close());
+  cyberDialog.addEventListener('click',e=>{if(e.target===cyberDialog)cyberDialog.close();});
+  cyberForm.addEventListener('submit',e=>{e.preventDefault();if(!cyberForm.reportValidity())return;window.location.href='https://khaled-elgande.github.io/elgandetfix/#booking';});
+ }
  loadPublic();
 })();
