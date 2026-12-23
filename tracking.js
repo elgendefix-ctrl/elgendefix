@@ -63,7 +63,7 @@
   if(!db){say('الاتصال بقاعدة البيانات غير جاهز.',true);return false}
   const button=form.querySelector('button[type="submit"]');if(button)button.disabled=true;
   say('جاري تحميل مراحل طلبك...');
-  const shortCode=/^EF-[A-F0-9]{12}$/i.test(identifier.trim());
+  const shortCode=/^(?:[0-9]{5}|EF-[A-F0-9]{12})$/i.test(identifier.trim());
   const rpc=shortCode?'get_public_booking_tracking_by_code':'get_public_booking_tracking';
   const args=shortCode
    ?{p_tracking_code:identifier.trim().toUpperCase(),p_access_code:token}
