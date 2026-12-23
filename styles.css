@@ -525,3 +525,5 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 .tracking-access-actions{display:flex;gap:7px;flex:none}
 .tracking-access-actions button{border:1px solid #554710;background:#1b190f;color:#ffd400;border-radius:7px;padding:8px 10px;font:700 9px 'Cairo';cursor:pointer}
 @media(max-width:560px){.tracking-access-note{align-items:flex-start;flex-direction:column}.tracking-top-actions{justify-content:flex-start}.tracking-access-data{gap:10px}}
+
+.admin-tracking-ref{display:inline-block!important;padding:5px 9px!important;margin:5px 0!important;border:1px solid #ffd40055!important;border-radius:7px;color:#ffd400!important;background:#ffd4000c;font:800 10px monospace!important;direction:ltr;text-align:left}
