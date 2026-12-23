@@ -1,7 +1,7 @@
 (()=>{
  const c=window.APP_CONFIG,db=window.supabase?.createClient(c.supabaseUrl,c.supabaseAnonKey),$=s=>document.querySelector(s);
  const say=(m,e=false)=>{const x=$('#bookingMessage');x.textContent=m;x.classList.toggle('error',e)};
- const token=()=>{const b=new Uint8Array(32);crypto.getRandomValues(b);return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')};
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const token=()=>{const b=new Uint8Array(12);crypto.getRandomValues(b);return [...b].map(x=>alphabet[x&31]).join('')};
  const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
  const date=$('[name="preferred_date"]');if(date)date.min=new Date().toISOString().slice(0,10);
  const catalog=$('#serviceProduct'),price=$('#servicePrice'),proof=$('#paymentProof'),preview=$('#paymentPreview');
@@ -77,21 +77,22 @@
    const up=await db.storage.from('payment-proofs').upload(proofPath,file,{contentType:file.type,upsert:false});
    if(up.error){b.disabled=false;b.textContent='إرسال طلب الصيانة';return say('تعذر رفع صورة التحويل. حاول مرة أخرى.',true)}
   }
-  const {data,error}=await db.rpc('create_public_booking_with_product',{
+  const {data,error}=await db.rpc('create_public_booking_short',{
    p_customer_name:d.customer_name,p_phone:d.phone,p_device_type:d.device_type,p_issue:d.issue,
-   p_preferred_date:d.preferred_date,p_cancel_token:cancel,
+   p_preferred_date:d.preferred_date,p_access_code:cancel,
    p_service_product_id:d.service_product_id||null,p_payment_proof_path:proofPath
   });
   b.disabled=false;b.textContent='إرسال طلب الصيانة';
   if(error)return say('تعذر إرسال الطلب: '+(error.message||'راجع البيانات وحاول مرة أخرى.'),true);
+  if(!data?.booking_id||!data?.tracking_code)return say('تم إرسال الطلب لكن تعذر تجهيز بيانات التتبع. تواصل معنا برقم هاتفك.',true);
   const chosen=products.find(x=>x.id===d.service_product_id);
   form.reset();preview.hidden=true;catalog.dispatchEvent(new Event('change'));
   try{
-   sessionStorage.setItem('elgendefix_tracking_after_booking',JSON.stringify({bookingId:data,token:cancel}));
+   sessionStorage.setItem('elgendefix_tracking_after_booking',JSON.stringify({bookingId:data.booking_id,trackingCode:data.tracking_code,token:cancel}));
    say('تم استلام طلبك بنجاح! هتتحول دلوقتي لصفحة متابعة الشحنة.');
    window.location.assign('tracking.html?new=1');
   }catch(storageError){
-   say('تم استلام طلبك بنجاح. رقم الحجز: '+data+' | رمز المتابعة: '+cancel+' — احتفظ بالبيانات وافتح صفحة متابعة الطلب.');
+   say('تم استلام طلبك بنجاح. رقم الطلب: '+data.tracking_code+' | رمز المتابعة: '+cancel+' — احتفظ بالبيانات دي.');
   }
  });
  loadCatalog();
