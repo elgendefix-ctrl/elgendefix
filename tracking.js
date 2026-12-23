@@ -18,7 +18,7 @@
   ['completed','تم التسليم','تم تسليم الجهاز بنجاح.']
  ];
  const labels=Object.fromEntries(stages.map(x=>[x[0],x[1]]));labels.cancelled='تم إلغاء الطلب';
- let active={id:null,token:null};
+ let active={id:null,token:null};let tokenVisible=false;let refreshing=false;
  function say(text,error=false){message.textContent=text;message.classList.toggle('error',error)}
  function render(data){
   const b=data.booking,events=Array.isArray(data.events)?data.events:[];
@@ -35,6 +35,9 @@
   if(b.service_title)meta.push(['الخدمة',b.service_title]);
   if(b.service_price!==null&&b.service_price!==undefined)meta.push(['السعر',money(b.service_price)+' جنيه']);
   $('#trackingOrderMeta').innerHTML=meta.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('');
+  $('#trackingAccessId').textContent=b.booking_id;
+  $('#trackingAccessToken').textContent=tokenVisible?active.token:'••••••••••••';
+  $('#trackingLastUpdated').textContent='آخر تحديث: '+dateTime(new Date().toISOString());
   const percent=cancelled?0:Math.round(Math.max(0,index)/(stages.length-1)*100);
   $('#trackingProgressText').textContent=cancelled?'متوقف':percent+'%';
   $('#trackingProgressBar').style.width=percent+'%';
@@ -103,6 +106,31 @@
   result.hidden=true;lookup.hidden=false;form.reset();active={id:null,token:null};say('أدخل بيانات الطلب اللي عايز تتابعه.');
   try{sessionStorage.removeItem('elgendefix_tracking_after_booking')}catch(e){}
  });
+ $('#toggleTrackingToken').addEventListener('click',()=>{
+  tokenVisible=!tokenVisible;
+  $('#trackingAccessToken').textContent=tokenVisible?active.token:'••••••••••••';
+  $('#toggleTrackingToken').textContent=tokenVisible?'إخفاء الرمز':'إظهار الرمز';
+ });
+ $('#copyTrackingCredentials').addEventListener('click',async()=>{
+  if(!active.id||!active.token)return;
+  const value='رقم الحجز: '+active.id+'\\nرمز المتابعة: '+active.token;
+  try{
+   if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);
+   else{
+    const input=document.createElement('textarea');input.value=value;document.body.appendChild(input);input.select();document.execCommand('copy');input.remove();
+   }
+   $('#copyTrackingCredentials').textContent='تم النسخ ✓';
+  }catch(e){$('#copyTrackingCredentials').textContent='تعذر النسخ';}
+ });
+ $('#refreshTracking').addEventListener('click',async()=>{
+  if(active.id)await loadTracking(active.id,active.token);
+ });
+ window.setInterval(()=>{
+  if(active.id&&!document.hidden&&!refreshing){
+   refreshing=true;
+   loadTracking(active.id,active.token).finally(()=>{refreshing=false});
+  }
+ },45000);
  try{
   const stored=sessionStorage.getItem('elgendefix_tracking_after_booking');
   if(stored){
