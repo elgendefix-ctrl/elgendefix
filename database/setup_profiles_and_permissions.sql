@@ -13,9 +13,9 @@ create table if not exists public.profiles (
 );
 alter table public.profiles enable row level security;
 
-create or replace function public.handle_new_user()
+create or replace function private.handle_new_user()
 returns trigger language plpgsql security definer set search_path = ''
-as $$
+as $
 begin
   insert into public.profiles (id, email, full_name, avatar_url)
   values (
@@ -27,12 +27,14 @@ begin
   on conflict (id) do nothing;
   return new;
 end;
-$$;
--- Keep trigger function executable by the Auth service; trigger-returning functions cannot be invoked as normal RPCs.
-grant execute on function public.handle_new_user() to public;
+$;
+revoke all on function private.handle_new_user() from public, anon, authenticated;
+grant usage on schema private to supabase_auth_admin;
+grant execute on function private.handle_new_user() to supabase_auth_admin;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
-for each row execute function public.handle_new_user();
+for each row execute function private.handle_new_user();
+drop function if exists public.handle_new_user();
 
 create or replace function public.set_profile_updated_at()
 returns trigger language plpgsql set search_path = ''
