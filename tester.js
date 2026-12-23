@@ -23,7 +23,7 @@
  const mouseMap={left:'mLeft',right:'mRight',wheel:'mWheel',sideBack:'mSideBack',sideForward:'mSideForward'};
  function markMouse(type){const target=$('#'+mouseMap[type]);if(!target)return;target.textContent='تم الرصد ✓';target.classList.add('ok');const zone=$('[data-mouse-zone="'+type+'"]');if(zone)zone.classList.add('lit');}
  window.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse'){
+  if(!$('#mousePanel').hidden&&e.pointerType==='mouse'){
    if(e.button===0)markMouse('left');
    if(e.button===2)markMouse('right');
    if(e.button===1)markMouse('wheel');
@@ -45,7 +45,6 @@
   if(wheelEvents>=6&&(!up||!down))$('#encoderStatus').textContent='تم رصد اتجاه واحد فقط — جرّب الاتجاه العكسي';
   else if(wheelEvents>=8&&up>0&&down>0&&alternations>=2)$('#encoderStatus').textContent='الحركة في الاتجاهين مرصودة ✓';
  },{passive:true});
- $$('#mouseVisual [data-mouse-zone]').forEach(zone=>zone.addEventListener('click',()=>markMouse(zone.dataset.mouseZone)));
  let audioContext=null,oscillators=[];
  function stopTone(){oscillators.forEach(o=>{try{o.stop()}catch(_){}});oscillators=[];if(audioContext){audioContext.close().catch(()=>{});audioContext=null;}}
  $$('#headsetPanel [data-tone]').forEach(btn=>btn.addEventListener('click',()=>{
