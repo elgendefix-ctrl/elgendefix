@@ -48,6 +48,37 @@
 
   elements.forEach(element => observer.observe(element));
 
+  // Also animate cards rendered later from Supabase or from admin actions.
+  if ('MutationObserver' in window) {
+    const dynamicRoots = ['#workGrid', '#reviewsGrid', '#bookingsList', '#adminWorkList', '#adminReviewsList', '#adminInquiriesList'];
+    dynamicRoots.forEach(selector => {
+      const root = document.querySelector(selector);
+      if (!root) return;
+      const mutationObserver = new MutationObserver(records => {
+        records.forEach(record => record.addedNodes.forEach(node => {
+          if (!(node instanceof HTMLElement) || node.nodeType !== 1) return;
+          const candidates = [node, ...node.querySelectorAll('.work-card,.review-card,.admin-item')];
+          candidates.filter(item => item.matches?.('.work-card,.review-card,.admin-item')).forEach((item, index) => {
+            item.classList.add('reveal-on-scroll');
+            item.style.setProperty('--reveal-delay', (index * 70) + 'ms');
+            observer.observe(item);
+          });
+        }));
+      });
+      mutationObserver.observe(root, { childList: true, subtree: true });
+    });
+  }
+
+  // Small-screen navigation for the standalone customer pages.
+  document.querySelectorAll('[data-motion-menu]').forEach(button => {
+    button.addEventListener('click', () => {
+      const nav = document.querySelector('.topbar nav');
+      if (!nav) return;
+      const opened = nav.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(opened));
+    });
+  });
+
   const hero = document.querySelector('.hero');
   if (hero && window.matchMedia('(pointer: fine)').matches) {
     let frame = 0;
