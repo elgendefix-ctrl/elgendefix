@@ -1,7 +1,7 @@
 (()=>{
  const c=window.APP_CONFIG,db=window.supabase?.createClient(c.supabaseUrl,c.supabaseAnonKey),$=s=>document.querySelector(s);
  const say=(m,e=false)=>{const x=$('#bookingMessage');x.textContent=m;x.classList.toggle('error',e)};
- const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const token=()=>{const b=new Uint8Array(12);crypto.getRandomValues(b);return [...b].map(x=>alphabet[x&31]).join('')};
+ const token=()=>{const b=new Uint8Array(5);crypto.getRandomValues(b);return [...b].map(x=>String(x%10)).join('')};
  const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
  const date=$('[name="preferred_date"]');if(date)date.min=new Date().toISOString().slice(0,10);
  const catalog=$('#serviceProduct'),price=$('#servicePrice'),proof=$('#paymentProof'),preview=$('#paymentPreview');
