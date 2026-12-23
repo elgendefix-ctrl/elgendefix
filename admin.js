@@ -1,7 +1,7 @@
 (() => {
  const c=window.APP_CONFIG,db=window.supabase?.createClient(c.supabaseUrl,c.supabaseAnonKey),$=s=>document.querySelector(s),login=$('#loginPanel'),dash=$('#dashboard');
  const msg=(el,t,err=false)=>{el.textContent=t;el.classList.toggle('error',err)},esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
- async function verifyAdmin(){const {data,error}=await db.rpc('is_site_admin');return !error&&data===true}
+ async function verifyAdmin(){const {data:userData}=await db.auth.getUser();if(!userData.user)return false;const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',userData.user.id).maybeSingle();return !error&&!!data}
  async function session(){if(!db)return;const {data}=await db.auth.getSession();if(data.session){if(await verifyAdmin())await showDash(data.session.user);else{await db.auth.signOut();login.hidden=false;dash.hidden=true;msg($('#loginMessage'),'الحساب غير مصرح له كأدمن.',true)}}else{login.hidden=false;dash.hidden=true}}
  async function showDash(user){login.hidden=true;dash.hidden=false;$('#adminEmail').textContent=user.email||'';await Promise.all([loadBookings(),loadWork(),loadReviews()])}
  $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget)),{data,error}=await db.auth.signInWithPassword({email:d.email,password:d.password});if(error){msg($('#loginMessage'),'تعذر تسجيل الدخول. تأكد من البيانات.',true);return}if(!await verifyAdmin()){await db.auth.signOut();msg($('#loginMessage'),'الحساب غير مصرح له كأدمن. أضفه إلى admin_users أولاً.',true);return}await showDash(data.user)});
