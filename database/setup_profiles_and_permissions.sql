@@ -85,4 +85,39 @@ grant select, insert, update, delete on table public.reviews to authenticated;
 revoke all on table public.inquiries from anon, authenticated;
 grant select, update on table public.inquiries to authenticated;
 
+
+-- Keep public read permissions separate from authenticated admin permissions.
+drop policy if exists "admins manage work" on public.service_records;
+drop policy if exists "public read published work" on public.service_records;
+create policy "Anon can read published work"
+on public.service_records for select to anon using (is_published = true);
+create policy "Authenticated can read published work or all as admin"
+on public.service_records for select to authenticated
+using (is_published = true or (select private.is_site_admin()));
+create policy "Admins insert work"
+on public.service_records for insert to authenticated
+with check ((select private.is_site_admin()));
+create policy "Admins update work"
+on public.service_records for update to authenticated
+using ((select private.is_site_admin()))
+with check ((select private.is_site_admin()));
+create policy "Admins delete work"
+on public.service_records for delete to authenticated
+using ((select private.is_site_admin()));
+
+drop policy if exists "admins manage reviews" on public.reviews;
+drop policy if exists "public read published reviews" on public.reviews;
+create policy "Anon can read published reviews"
+on public.reviews for select to anon using (is_published = true);
+create policy "Authenticated can read published reviews or all as admin"
+on public.reviews for select to authenticated
+using (is_published = true or (select private.is_site_admin()));
+create policy "Admins update reviews"
+on public.reviews for update to authenticated
+using ((select private.is_site_admin()))
+with check ((select private.is_site_admin()));
+create policy "Admins delete reviews"
+on public.reviews for delete to authenticated
+using ((select private.is_site_admin()));
+
 commit;
