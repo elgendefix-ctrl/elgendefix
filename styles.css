@@ -513,3 +513,15 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 .booking-admin-item>div:last-child{min-width:190px}
 .booking-admin-item>div:last-child select{width:100%}
 @media(max-width:650px){.booking-admin-item{flex-direction:column}.booking-admin-item>div:last-child{min-width:100%;width:100%}}
+
+.tracking-top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.tracking-top-actions>small{font-size:9px;color:#888}
+.tracking-access-note{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:-10px 0 22px;padding:15px 17px;background:#111;border:1px dashed #655411;border-radius:12px}
+.tracking-access-note>div:first-child>strong{display:block;color:#ffd400;font-size:11px}
+.tracking-access-note>div:first-child>small{display:block;color:#999;font-size:9px;margin-top:3px}
+.tracking-access-data{display:flex;flex-wrap:wrap;gap:16px;margin-top:9px}
+.tracking-access-data span{font-size:9px;color:#aaa}
+.tracking-access-data b,.tracking-access-data code{display:inline-block;margin-right:5px;color:#fff;font:700 9px monospace;overflow-wrap:anywhere}
+.tracking-access-actions{display:flex;gap:7px;flex:none}
+.tracking-access-actions button{border:1px solid #554710;background:#1b190f;color:#ffd400;border-radius:7px;padding:8px 10px;font:700 9px 'Cairo';cursor:pointer}
+@media(max-width:560px){.tracking-access-note{align-items:flex-start;flex-direction:column}.tracking-top-actions{justify-content:flex-start}.tracking-access-data{gap:10px}}
