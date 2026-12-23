@@ -428,3 +428,80 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 @media(max-width:560px){.store-catalog{padding:16px;margin:25px auto}.store-heading{align-items:start;flex-direction:column}.store-toolbar{grid-template-columns:1fr}.store-sort{justify-content:space-between}.store-sort select{flex:1;min-width:0}.product-grid{grid-template-columns:1fr 1fr;gap:10px}.shop-image{height:125px}.shop-visual{font-size:52px}.shop-card-body{padding:11px}.shop-card h3{font-size:12px;min-height:54px}.shop-card p{font-size:9px;min-height:45px}.shop-price{font-size:20px}.shop-select-button{min-height:40px;font-size:10px}.selected-service-summary{align-items:flex-start;flex-direction:column}}
 @media(max-width:380px){.product-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.shop-card,.shop-visual,.shop-select-button,.store-filters button{transition:none}}
+
+
+/* Courier-style repair tracking */
+.tracking-page{max-width:1120px}
+.tracking-lookup,.tracking-dashboard{max-width:980px;margin:30px auto 0;padding:clamp(20px,3.5vw,34px);background:linear-gradient(145deg,#151515,#0e0e0e);border:1px solid #353535;border-radius:20px;box-shadow:0 24px 65px #0008}
+.tracking-lookup-copy{display:flex;align-items:center;gap:15px;margin-bottom:18px}
+.tracking-search-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#ffd40017;color:#ffd400;font-size:31px}
+.tracking-lookup-copy strong{display:block;font-size:15px;color:#fff}
+.tracking-lookup-copy small{display:block;color:#aaa;font-size:11px;margin-top:4px}
+.tracking-lookup-form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:13px}
+.tracking-lookup-form label,.waybill-form label{margin:0;color:#ddd}
+.tracking-lookup-form input,.waybill-form input{margin-top:7px}
+.tracking-lookup-form .button{min-height:46px;white-space:nowrap}
+.tracking-lookup>.form-message{margin-bottom:0}
+.tracking-dashboard{padding:clamp(20px,4vw,38px)}
+.tracking-topline{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:20px;border-bottom:1px solid #303030}
+.tracking-kicker{font:800 9px Arial,sans-serif;letter-spacing:1.8px;color:#ffd400}
+.tracking-topline h2{font-size:25px;margin:5px 0 0}
+.tracking-status-badge{flex:none;border:1px solid #ffd40066;background:#ffd40014;color:#ffd400;border-radius:30px;padding:9px 15px;font-size:11px;font-weight:900}
+.tracking-status-badge.is-cancelled{border-color:#b54b4b66;background:#b54b4b14;color:#ff9292}
+.tracking-order-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 26px}
+.tracking-order-meta>div{padding:13px;background:#1a1a1a;border:1px solid #303030;border-radius:10px;min-width:0}
+.tracking-order-meta small,.shipment-info-grid small{display:block;font-size:9px;color:#929292;margin-bottom:5px}
+.tracking-order-meta strong,.shipment-info-grid strong{display:block;font-size:11px;color:#fff;overflow-wrap:anywhere}
+.tracking-progress-wrap{padding:18px 18px 14px;border:1px solid #303030;background:#141414;border-radius:13px}
+.tracking-progress-labels{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#eee;margin-bottom:12px}
+.tracking-progress-labels span{color:#ffd400;font-weight:900}
+.tracking-progress-track{height:7px;border-radius:20px;background:#343434;overflow:hidden}
+.tracking-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b18f00,#ffd400);box-shadow:0 0 16px #ffd40055;transition:width .5s ease}
+.tracking-stage-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:23px 0 27px}
+.tracking-stage{position:relative;min-height:105px;padding:0 8px;text-align:center}
+.tracking-stage:not(:nth-child(5n))::after{content:"";position:absolute;top:16px;right:calc(50% + 20px);width:calc(100% - 40px);height:2px;background:#393939}
+.tracking-stage.done:not(:nth-child(5n))::after{background:#ffd400}
+.tracking-stage-dot{position:relative;z-index:1;display:grid;place-items:center;width:33px;height:33px;margin:0 auto 9px;border-radius:50%;background:#252525;border:1px solid #555;color:#aaa;font:800 10px Arial}
+.tracking-stage.done .tracking-stage-dot{background:#ffd400;border-color:#ffd400;color:#080808}
+.tracking-stage.current .tracking-stage-dot{background:#171717;border:2px solid #ffd400;color:#ffd400;box-shadow:0 0 0 5px #ffd40020,0 0 19px #ffd40030}
+.tracking-stage-copy strong{display:block;color:#777;font-size:9px;line-height:1.7}
+.tracking-stage.done .tracking-stage-copy strong,.tracking-stage.current .tracking-stage-copy strong{color:#fff}
+.tracking-stage-copy small{display:block;margin-top:3px;color:#777;font-size:8px;line-height:1.65}
+.tracking-stage.current .tracking-stage-copy small{color:#bfbfbf}
+.tracking-shipment-info{margin:18px 0;padding:18px 20px;background:#161616;border:1px solid #ffd40055;border-radius:13px}
+.shipment-info-title{display:flex;justify-content:space-between;gap:15px;align-items:center;color:#ffd400;font-size:12px;font-weight:900;margin-bottom:14px}
+.shipment-info-title>span{font:800 9px Arial;letter-spacing:1px;color:#aaa}
+.shipment-info-title .waybill-received{color:#a4db73}
+.shipment-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.waybill-panel{margin:24px 0;padding:22px;border:1px solid #ffd40088;background:linear-gradient(130deg,#211d09,#141414 60%);border-radius:15px}
+.waybill-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.waybill-icon{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:12px;background:#ffd400;color:#090909;font-size:24px}
+.waybill-heading h3{margin:0 0 5px;font-size:16px;color:#ffd400}
+.waybill-heading p{margin:0;color:#bbb;font-size:10px;line-height:1.9}
+.waybill-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.waybill-file{grid-column:1/-1}
+.waybill-file input{padding:10px;background:#0b0b0b}
+.waybill-file small{display:block;margin-top:6px;color:#999;font-size:9px;font-weight:400}
+.waybill-form>button,.waybill-form>.form-message,.waybill-preview{grid-column:1/-1}
+.waybill-form>button{width:100%}
+.waybill-preview{padding:10px;border:1px dashed #ffd40066;border-radius:9px;color:#ffd400;font-size:10px}
+.tracking-history{margin-top:28px;padding-top:23px;border-top:1px solid #303030}
+.tracking-history-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.tracking-history-heading h3{font-size:16px;margin:0}
+.tracking-history-heading span{font-size:9px;color:#888}
+.tracking-events{display:grid;gap:0}
+.tracking-event{position:relative;display:grid;grid-template-columns:17px 1fr;gap:13px;padding:0 0 18px}
+.tracking-event:not(:last-child)::after{content:"";position:absolute;top:17px;bottom:-1px;right:7px;width:1px;background:#424242}
+.tracking-event-pin{position:relative;z-index:1;width:15px;height:15px;margin-top:3px;border:3px solid #ffd400;border-radius:50%;background:#111}
+.tracking-event-body{min-width:0;padding:12px 14px;background:#171717;border:1px solid #303030;border-radius:10px}
+.tracking-event-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.tracking-event-head strong{font-size:11px;color:#fff}
+.tracking-event-head small{font-size:9px;color:#929292;white-space:nowrap}
+.tracking-event-body p{font-size:10px;color:#b3b3b3;line-height:1.8;margin:7px 0}
+.tracking-event-actor{font-size:8px;color:#ffd400}
+.tracking-dashboard-footer{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:12px;padding-top:17px;border-top:1px solid #303030;color:#999;font-size:10px}
+.tracking-dashboard-footer a{color:#ffd400}
+.tracking-dashboard-footer button{margin-right:auto;border:0;background:none;color:#bbb;text-decoration:underline;font:700 10px 'Cairo';cursor:pointer}
+@media(max-width:800px){.tracking-lookup-form{grid-template-columns:1fr 1fr}.tracking-lookup-form button{grid-column:1/-1}.tracking-order-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.tracking-stage-list{grid-template-columns:repeat(3,minmax(0,1fr))}.tracking-stage:not(:nth-child(5n))::after{display:none}.tracking-stage{min-height:92px}}
+@media(max-width:560px){.tracking-lookup,.tracking-dashboard{padding:18px;margin-top:22px;border-radius:14px}.tracking-lookup-form,.waybill-form{grid-template-columns:1fr}.tracking-lookup-form button,.waybill-file,.waybill-form>button,.waybill-form>.form-message,.waybill-preview{grid-column:1}.tracking-topline{align-items:flex-start;flex-direction:column}.tracking-topline h2{font-size:21px}.tracking-order-meta{gap:7px}.tracking-order-meta>div{padding:10px}.tracking-stage-list{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-5px}.tracking-stage{min-height:89px}.tracking-stage-copy strong{font-size:8px}.tracking-history-heading{align-items:flex-start;flex-direction:column}.tracking-event-head{align-items:flex-start;flex-direction:column;gap:4px}.shipment-info-grid{grid-template-columns:1fr 1fr}.tracking-dashboard-footer{gap:10px}}
+@media(prefers-reduced-motion:reduce){.tracking-progress-track span{transition:none}}
