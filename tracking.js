@@ -113,7 +113,7 @@
  });
  $('#copyTrackingCredentials').addEventListener('click',async()=>{
   if(!active.id||!active.token)return;
-  const value='رقم الحجز: '+active.id+'\\nرمز المتابعة: '+active.token;
+  const value='رقم الحجز: '+active.id+'\nرمز المتابعة: '+active.token;
   try{
    if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);
    else{
