@@ -55,6 +55,9 @@
  async function loadBookings(){
   const {data,error}=await db.from('bookings').select('*').order('created_at',{ascending:false});
   const root=$('#bookingsList');if(error){root.textContent='تعذر تحميل الطلبات.';return}
+  const ids=[...new Set((data||[]).map(x=>x.user_id).filter(Boolean))];
+  const {data:profiles}=ids.length?await db.from('profiles').select('id,email,full_name').in('id',ids):{data:[]};
+  const profileMap=Object.fromEntries((profiles||[]).map(p=>[p.id,p]));
   const {data:eventRows}=await db.from('booking_tracking_events').select('booking_id,title,created_at').order('created_at',{ascending:true});
   const grouped={};
   (eventRows||[]).forEach(ev=>(grouped[ev.booking_id]??=[]).push(ev));
@@ -67,7 +70,7 @@
    const inbound=(x.inbound_carrier||x.inbound_tracking_number)?'<p>شحن العميل: <strong>'+esc(x.inbound_carrier||'شركة غير محددة')+'</strong> · رقم التتبع: '+esc(x.inbound_tracking_number||'—')+'</p>':'';
    const outbound=(x.return_carrier||x.return_tracking_number)?'<p>شحنة الإرجاع: <strong>'+esc(x.return_carrier||'شركة غير محددة')+'</strong> · رقم التتبع: '+esc(x.return_tracking_number||'—')+'</p>':'';
    const history=(grouped[x.id]||[]).map(ev=>'<small class="admin-tracking-event">'+esc(ev.title)+' · '+new Date(ev.created_at).toLocaleString('ar-EG')+'</small>').join('');
-   return '<article class="admin-item booking-admin-item"><div><b>'+esc(x.customer_name)+'</b><p class="admin-tracking-ref"><strong>رقم الطلب:</strong> '+esc(x.tracking_code||x.id)+'</p><p>'+esc(x.phone)+' · '+esc(x.device_type)+' · '+esc(x.preferred_date||'بدون موعد')+'</p>'+service+'<p>'+esc(x.issue)+'</p>'+proof+inbound+waybill+outbound+returnWaybill+'<small>'+new Date(x.created_at).toLocaleString('ar-EG')+'</small><div class="admin-tracking-history">'+history+'</div></div><div><select data-status="'+x.id+'">'+Object.entries(statuses).map(([k,v])=>'<option value="'+k+'" '+(x.status===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div></article>';
+   const profile=profileMap[x.user_id];const account=profile?.email||profile?.full_name||(x.user_id?'حساب عميل مسجل':'طلب قديم غير مربوط بحساب');return '<article class="admin-item booking-admin-item"><div><b>'+esc(x.customer_name)+'</b><p class="admin-account-ref"><strong>الحساب:</strong> '+esc(account)+'</p><p>'+esc(x.phone)+' · '+esc(x.device_type)+' · '+esc(x.preferred_date||'بدون موعد')+'</p>'+service+'<p>'+esc(x.issue)+'</p>'+proof+inbound+waybill+outbound+returnWaybill+'<small>'+new Date(x.created_at).toLocaleString('ar-EG')+'</small><div class="admin-tracking-history">'+history+'</div></div><div><select data-status="'+x.id+'">'+Object.entries(statuses).map(([k,v])=>'<option value="'+k+'" '+(x.status===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div></article>';
   }));
   root.innerHTML=rows.length?rows.join(''):'<p>لا توجد طلبات حتى الآن.</p>';
   root.querySelectorAll('[data-status]').forEach(s=>s.onchange=async()=>{
