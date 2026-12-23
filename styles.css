@@ -527,3 +527,36 @@ footer>a:not(.brand):hover{color:#fff;transform:translateY(-2px)}
 @media(max-width:560px){.tracking-access-note{align-items:flex-start;flex-direction:column}.tracking-top-actions{justify-content:flex-start}.tracking-access-data{gap:10px}}
 
 .admin-tracking-ref{display:inline-block!important;padding:5px 9px!important;margin:5px 0!important;border:1px solid #ffd40055!important;border-radius:7px;color:#ffd400!important;background:#ffd4000c;font:800 10px monospace!important;direction:ltr;text-align:left}
+
+/* Account-first customer flow */
+.account-page{max-width:760px;min-height:65vh}
+.account-card{max-width:540px;margin:30px auto 70px;padding:28px;background:#111;border:1px solid #303030;border-radius:18px;color:#f5f5f5;box-shadow:0 18px 50px #00018}
+.account-switch{display:flex;gap:8px;padding:5px;background:#1b1b1b;border-radius:10px;margin-bottom:24px}
+.account-switch button{flex:1;border:0;border-radius:7px;padding:10px;background:transparent;color:#aaa;font:700 12px 'Cairo';cursor:pointer}
+.account-switch button.active{background:#ffd400;color:#111}
+.account-form{display:grid;gap:14px}
+.account-form h2,.account-signed-in h2{margin:0 0 4px;font-size:20px;color:#fff}
+.account-form label{display:grid;gap:6px;font-size:11px;color:#ccc}
+.account-form input{width:100%;padding:12px 13px;background:#080808;border:1px solid #393939;border-radius:8px;color:#fff;font:13px 'Cairo'}
+.account-form .button,.account-actions .button{justify-content:center;text-align:center}
+.account-google{display:flex;align-items:center;gap:12px;margin-top:20px}
+.account-google>span{font-size:10px;color:#888}
+.account-google-button,.account-secondary{border:1px solid #444;background:#1a1a1a;color:#fff;padding:11px 16px;border-radius:8px;font:700 11px 'Cairo';cursor:pointer}
+.account-signed-in{text-align:center}
+.account-success{display:inline-block;margin-bottom:12px;color:#ffd400;font-size:11px}
+.account-signed-in p{color:#aaa;font-size:12px;overflow-wrap:anywhere}
+.account-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.account-logout{border:0;background:transparent;color:#aaa;text-decoration:underline;font:700 11px 'Cairo';cursor:pointer}
+.auth-required-card{margin:26px auto;padding:24px;max-width:680px;background:#111;border:1px solid #373737;border-radius:14px;color:#fff}
+.auth-required-card h2{margin:0 0 8px;color:#ffd400}
+.auth-required-card p,.booking-account-notice{color:#aaa;font-size:12px}
+.booking-account-notice{margin:12px 0;padding:10px 14px;background:#151515;border:1px solid #333;border-radius:8px}
+.tracking-orders-list{display:grid;gap:8px;margin-top:18px}
+.tracking-order-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;text-align:right;background:#171717;border:1px solid #333;border-radius:10px;color:#eee;cursor:pointer;font-family:'Cairo'}
+.tracking-order-option.active{border-color:#ffd400;background:#201d10}
+.tracking-order-option span{display:grid;gap:4px}
+.tracking-order-option strong{font-size:11px}
+.tracking-order-option small{font-size:9px;color:#999}
+.tracking-order-option>b{font-size:9px;color:#ffd400;white-space:nowrap}
+.admin-account-ref{display:inline-block!important;margin:5px 0!important;color:#ffd400!important;font-size:10px!important}
+@media(max-width:560px){.account-card{padding:18px;margin:20px auto 48px}.account-google{align-items:stretch;flex-direction:column}.tracking-order-option{align-items:flex-start;flex-direction:column}}
