@@ -33,6 +33,8 @@
   products=data||[];
   catalog.innerHTML='<option value="">حجز صيانة عامة / بدون اختيار خدمة</option>'+products.map(p=>'<option value="'+p.id+'">'+esc(p.title)+' — '+money(p.price)+' جنيه</option>').join('');
   renderCatalog();
+  const requestedService=new URLSearchParams(location.search).get('service');
+  if(requestedService&&products.some(p=>p.id===requestedService)){catalog.value=requestedService;catalog.dispatchEvent(new Event('change'));}
   if(!products.length)grid.innerHTML='<div class="catalog-state">لسه مفيش خدمات مضافة. تقدر تكمل حجز صيانة عامة.</div>';
  }
  async function checkAccount(){
