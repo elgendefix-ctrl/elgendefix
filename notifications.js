@@ -1,7 +1,7 @@
 (()=>{
  const cfg=window.APP_CONFIG||{},db=window.supabase?.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
  const topbar=document.querySelector('.topbar');if(!db||!topbar)return;
- const wrap=document.createElement('div');wrap.className='site-notifications';wrap.innerHTML='<button type="button" class="notification-bell" aria-label="الإشعارات" aria-expanded="false"><span>♧</span><i class="notification-count" hidden>0</i></button><section class="notification-menu" hidden><header><strong>الإشعارات</strong><button type="button" class="notification-permission">تفعيل تنبيهات المتصفح</button></header><div class="notification-items"><p class="notification-empty">جاري تحميل الإشعارات...</p></div></section>';
+ const wrap=document.createElement('div');wrap.className='site-notifications';wrap.innerHTML='<button type="button" class="notification-bell" aria-label="الإشعارات" aria-expanded="false"><span>🔔</span><i class="notification-count" hidden>0</i></button><section class="notification-menu" hidden><header><strong>الإشعارات</strong><button type="button" class="notification-permission">تفعيل تنبيهات المتصفح</button></header><div class="notification-items"><p class="notification-empty">جاري تحميل الإشعارات...</p></div></section>';
  const menu=wrap.querySelector('.notification-menu'),bell=wrap.querySelector('.notification-bell'),items=wrap.querySelector('.notification-items'),count=wrap.querySelector('.notification-count');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=s=>new Date(s).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'});
