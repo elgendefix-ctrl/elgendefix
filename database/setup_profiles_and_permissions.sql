@@ -28,7 +28,8 @@ begin
   return new;
 end;
 $$;
-revoke all on function public.handle_new_user() from public, anon, authenticated;
+-- Keep trigger function executable by the Auth service; trigger-returning functions cannot be invoked as normal RPCs.
+grant execute on function public.handle_new_user() to public;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
 for each row execute function public.handle_new_user();
@@ -41,7 +42,7 @@ begin
   return new;
 end;
 $$;
-revoke all on function public.set_profile_updated_at() from public, anon, authenticated;
+grant execute on function public.set_profile_updated_at() to public;
 drop trigger if exists set_profiles_updated_at on public.profiles;
 create trigger set_profiles_updated_at before update on public.profiles
 for each row execute function public.set_profile_updated_at();
