@@ -22,7 +22,7 @@
   if(error)alert('تعذر بدء تسجيل الدخول باستخدام Google: '+error.message);
  });
  logoutBtn?.addEventListener('click',async()=>{await db.auth.signOut();await syncCustomer();});
- db?.auth.onAuthStateChange(()=>syncCustomer());syncCustomer();
+ db?.auth.onAuthStateChange(()=>{Promise.resolve().then(()=>syncCustomer())});syncCustomer();
  const date=$('#bookingForm [name="preferred_date"]');if(date)date.min=new Date().toISOString().slice(0,10);
  const menu=$('.menu-toggle');menu?.addEventListener('click',()=>document.querySelector('.topbar nav')?.classList.toggle('open'));
  async function loadPublic(){if(!db)return;const [w,r]=await Promise.all([db.from('service_records').select('id,title,device_type,description,image_url').eq('is_published',true).order('created_at',{ascending:false}).limit(9),db.from('reviews').select('id,customer_name,rating,comment').eq('is_published',true).order('created_at',{ascending:false}).limit(12)]);
